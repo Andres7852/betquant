@@ -1,0 +1,35 @@
+name: Sync Live Odds (Free Tier)
+
+on:
+  schedule:
+    - cron: '0 10 * * *' # Todos los días a las 10:00 UTC (5:00 AM COT)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch daily odds
+        env:
+          THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
+        run: node scripts/sync-data.mjs
+
+      - name: Commit updated live-data.json if changed
+        run: |
+          if [ -f public/live-data.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/live-data.json
+            git diff --staged --quiet || (git commit -m "chore: sync daily live odds" && git push)
+          fi
