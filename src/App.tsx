@@ -5,6 +5,7 @@ import {
   Flame,
   LayoutDashboard,
   Plus,
+  RefreshCw,
   Search,
   Settings,
   Wallet,
@@ -60,8 +61,9 @@ export default function App() {
       return [];
     }
   });
-  const [dataMode, setDataMode] = useState<'demo' | 'live'>('demo');
-  const [sourceNote, setSourceNote] = useState('Cargando partidos...');
+  const [dataMode, setDataMode] = useState<'demo' | 'live'>('live');
+  const [sourceNote, setSourceNote] = useState('Obteniendo partidos reales en vivo...');
+  const [refreshing, setRefreshing] = useState(false);
 
   const [bankroll, setBankroll] = useState<number>(() => {
     const saved = Number(localStorage.getItem(BANKROLL_STORAGE));
@@ -108,14 +110,24 @@ export default function App() {
   }, [customMatches]);
 
   const refreshData = async (keysToUse: ApiKeysConfig, force = false) => {
-    const result = await loadMatchesWithFallback(keysToUse, force);
-    setRemoteMatches(result.matches);
-    setDataMode(result.mode);
-    setSourceNote(result.note);
+    setRefreshing(true);
+    try {
+      const result = await loadMatchesWithFallback(keysToUse, force);
+      setRemoteMatches(result.matches);
+      setDataMode(result.mode);
+      setSourceNote(result.note);
+    } finally {
+      setRefreshing(false);
+    }
   };
 
   useEffect(() => {
     void refreshData(apiKeys);
+    // Auto-actualización cada 60s para mantener marcadores en vivo y horarios al día
+    const timer = window.setInterval(() => {
+      void refreshData(apiKeys, true);
+    }, 60_000);
+    return () => window.clearInterval(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -266,6 +278,15 @@ export default function App() {
                 </p>
               </div>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <button
+                  className="btn-ghost"
+                  onClick={() => {
+                    void refreshData(apiKeys, true);
+                    showToast('Actualizando partidos y scores en vivo...');
+                  }}
+                >
+                  <RefreshCw size={14} /> {refreshing ? 'Actualizando...' : 'Actualizar'}
+                </button>
                 <button className="btn-ghost" onClick={() => setShowCustomModal(true)}>
                   <Plus size={15} /> Partido manual
                 </button>
