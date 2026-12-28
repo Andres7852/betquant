@@ -171,16 +171,16 @@ export function BankrollView({
               <AreaChart data={equityCurve} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
                 <defs>
                   <linearGradient id="bankFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#46d491" stopOpacity={0.35} />
-                    <stop offset="95%" stopColor="#46d491" stopOpacity={0.0} />
+                    <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.38} />
+                    <stop offset="95%" stopColor="#3b82f6" stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
-                <XAxis dataKey="label" stroke="#7b8798" fontSize={11} tickLine={false} axisLine={false} />
-                <YAxis stroke="#7b8798" fontSize={11} tickLine={false} axisLine={false} />
+                <XAxis dataKey="label" stroke="#9fb0c7" fontSize={11} tickLine={false} axisLine={false} />
+                <YAxis stroke="#9fb0c7" fontSize={11} tickLine={false} axisLine={false} />
                 <Tooltip
                   contentStyle={{
-                    background: '#171d26',
-                    border: '1px solid #2b3444',
+                    background: '#141c2e',
+                    border: '1px solid #27344e',
                     borderRadius: 8,
                     fontSize: 12,
                   }}
@@ -188,8 +188,8 @@ export function BankrollView({
                 <Area
                   type="monotone"
                   dataKey="bank"
-                  stroke="#46d491"
-                  strokeWidth={2}
+                  stroke="#3b82f6"
+                  strokeWidth={2.2}
                   fill="url(#bankFill)"
                   name="Banca ($)"
                 />

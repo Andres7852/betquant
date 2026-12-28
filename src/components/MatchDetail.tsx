@@ -378,7 +378,7 @@ export function MatchDetail({
                     fontSize: 12,
                   }}
                 />
-                <Bar dataKey="pct" fill="#46d491" radius={[5, 5, 0, 0]} name="Probabilidad (%)" />
+                <Bar dataKey="pct" fill="#3b82f6" radius={[5, 5, 0, 0]} name="Probabilidad (%)" />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -412,8 +412,8 @@ export function MatchDetail({
                           key={`${h}-${a}`}
                           title={`${match.homeTeam} ${h}-${a} ${match.awayTeam}: ${formatPct(prob)}`}
                           style={{
-                            background: `oklch(78% 0.16 150 / ${(0.06 + intensity * 0.58).toFixed(2)})`,
-                            color: intensity > 0.55 ? 'oklch(12% 0.02 150)' : 'var(--fg)',
+                            background: `rgba(59, 130, 246, ${(0.08 + intensity * 0.62).toFixed(2)})`,
+                            color: intensity > 0.55 ? '#ffffff' : 'var(--fg)',
                           }}
                         >
                           {(prob * 100).toFixed(1)}%

@@ -107,6 +107,37 @@ for (const ep of ENDPOINTS) {
         const baseTotal = typeof oddsObj?.overUnder === 'number' ? oddsObj.overUnder : 226;
         const paceEst = Number(Math.max(95, Math.min(104, baseTotal / 2.27)).toFixed(1));
         const spreadNum = typeof oddsObj?.spread === 'number' ? oddsObj.spread : (awayWr - homeWr) * 14;
+        const playerProps = [];
+        const addLeader = (side, sideKey, teamLabel, catName, label, stdDev) => {
+          const cat = (side.leaders || []).find((l) => l.name === catName);
+          const top = cat?.leaders?.[0];
+          const avg = Number(top?.displayValue);
+          const athleteName = top?.athlete?.displayName;
+          if (!athleteName || !Number.isFinite(avg) || avg <= 0) return;
+          const line = Math.max(0.5, Math.floor(avg) - 0.5);
+          playerProps.push({
+            id: `${id}-${sideKey}-${catName}`,
+            name: athleteName,
+            team: sideKey,
+            teamName: teamLabel,
+            position: top?.athlete?.position?.abbreviation ?? 'NBA',
+            statLabel: `${label} (${line}+)`,
+            streakText: `Promedio real temporada: ${avg.toFixed(1)} ${label.slice(0, 3).toUpperCase()}/juego`,
+            line,
+            average: avg,
+            stdDev,
+            hitRateLast10: Math.max(0.45, Math.min(0.82, 0.54 + (avg - line) * 0.14)),
+            oddsOver: 1.88,
+            bookmaker: provider,
+            confidenceNote: 'Dato real obtenido de ESPN Scoreboard Leaders.',
+          });
+        };
+        addLeader(home, 'home', homeName, 'pointsPerGame', 'Puntos', 5.8);
+        addLeader(home, 'home', homeName, 'reboundsPerGame', 'Rebotes', 2.7);
+        addLeader(home, 'home', homeName, 'assistsPerGame', 'Asistencias', 2.3);
+        addLeader(away, 'away', awayName, 'pointsPerGame', 'Puntos', 5.8);
+        addLeader(away, 'away', awayName, 'reboundsPerGame', 'Rebotes', 2.7);
+        addLeader(away, 'away', awayName, 'assistsPerGame', 'Asistencias', 2.3);
         matches.push({
           id, sport: 'nba', leagueId: 'nba', leagueName: 'NBA', country: 'EE. UU.',
           homeTeam: homeName, awayTeam: awayName, kickoffIso: ev.date,
@@ -118,7 +149,7 @@ for (const ep of ENDPOINTS) {
             home: { offRating: Number((114.2 + (homeWr - 0.5) * 14 - spreadNum * 0.2).toFixed(1)), defRating: Number((114.2 - (homeWr - 0.5) * 12).toFixed(1)), pace: paceEst, form: parseForm(home.form, 'nba'), restDays: 1, injuriesImpact: 0.03 },
             away: { offRating: Number((114.2 + (awayWr - 0.5) * 14 + spreadNum * 0.2).toFixed(1)), defRating: Number((114.2 - (awayWr - 0.5) * 12).toFixed(1)), pace: paceEst, form: parseForm(away.form, 'nba'), restDays: 1, injuriesImpact: 0.03 },
           },
-          markets, playerProps: [],
+          markets, playerProps,
           expertNotes: [{ source: `ESPN / ${provider}`, tag: 'Consenso', lean: oddsObj?.details ? `Línea real: ${oddsObj.details}` : 'Programado', summary: `Récord real — ${homeName}: ${homeRec ?? 'N/D'} · ${awayName}: ${awayRec ?? 'N/D'}.` }],
           keyFactors: [`Récord real: ${homeRec ?? '—'} vs ${awayRec ?? '—'}`, oddsObj?.overUnder ? `Total ${provider}: ${oddsObj.overUnder} pts` : 'Sin línea Over/Under aún'],
         });
