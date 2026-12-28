@@ -1,0 +1,92 @@
+{
+  "updatedAt": "2026-12-28T22:48:03.458Z",
+  "remainingRequests": "499",
+  "matches": [
+    {
+      "id": "auto-fdb2a62776da25e9c6cfea171b08cec0",
+      "sport": "football",
+      "leagueId": "premier-league",
+      "leagueName": "Primeira Liga - Portugal",
+      "country": "Auto-Sync",
+      "homeTeam": "FC Porto",
+      "awayTeam": "Nacional",
+      "kickoffIso": "2026-12-28T20:48:00Z",
+      "venue": "Por confirmar",
+      "dataSource": "live",
+      "footballStats": {
+        "home": {
+          "attackXg": 1.58,
+          "defenseXga": 1.12,
+          "cornersFor": 5.3,
+          "cornersAgainst": 4.5,
+          "form": [
+            "W",
+            "D",
+            "W",
+            "L",
+            "D"
+          ],
+          "elo": 1760,
+          "injuriesImpact": 0.04
+        },
+        "away": {
+          "attackXg": 1.4,
+          "defenseXga": 1.2,
+          "cornersFor": 4.8,
+          "cornersAgainst": 4.9,
+          "form": [
+            "D",
+            "W",
+            "L",
+            "W",
+            "D"
+          ],
+          "elo": 1725,
+          "injuriesImpact": 0.04
+        }
+      },
+      "markets": [
+        {
+          "id": "auto-fdb2a62776da25e9c6cfea171b08cec0-0",
+          "category": "main",
+          "market": "1X2",
+          "selection": "FC Porto",
+          "odds": 1,
+          "bookmaker": "Betclic (FR)",
+          "vigGroup": "1x2"
+        },
+        {
+          "id": "auto-fdb2a62776da25e9c6cfea171b08cec0-1",
+          "category": "main",
+          "market": "1X2",
+          "selection": "Nacional",
+          "odds": 100,
+          "bookmaker": "Betclic (FR)",
+          "vigGroup": "1x2"
+        },
+        {
+          "id": "auto-fdb2a62776da25e9c6cfea171b08cec0-2",
+          "category": "main",
+          "market": "1X2",
+          "selection": "Empate",
+          "odds": 100,
+          "bookmaker": "Betclic (FR)",
+          "vigGroup": "1x2"
+        }
+      ],
+      "playerProps": [],
+      "expertNotes": [
+        {
+          "source": "GitHub Actions Auto-Sync",
+          "tag": "Consenso",
+          "lean": "Cuota real actualizada",
+          "summary": "Sincronizado automáticamente el 2026-12-28T22:48Z."
+        }
+      ],
+      "keyFactors": [
+        "Cuota real diaria vía GitHub Actions ($0)",
+        "Peticiones restantes: 499"
+      ]
+    }
+  ]
+}
