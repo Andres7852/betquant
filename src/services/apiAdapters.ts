@@ -54,11 +54,32 @@ export async function loadMatchesWithFallback(
   keys: ApiKeysConfig,
   forceRefresh = false
 ): Promise<{ matches: MatchItem[]; mode: 'demo' | 'live'; note: string }> {
+  // 1. Intentar leer el archivo generado por GitHub Actions ($0 auto-sync) si no hay key local
   if (!hasAnyLiveKey(keys)) {
+    try {
+      const liveRes = await fetch('/live-data.json', { cache: 'no-store' });
+      if (liveRes.ok) {
+        const auto = (await liveRes.json()) as {
+          updatedAt?: string;
+          remainingRequests?: string;
+          matches?: MatchItem[];
+        };
+        if (Array.isArray(auto.matches) && auto.matches.length > 0) {
+          const when = auto.updatedAt ? auto.updatedAt.slice(0, 16).replace('T', ' ') : 'hoy';
+          return {
+            matches: [...auto.matches, ...DEMO_MATCHES],
+            mode: 'live',
+            note: `Auto-sync activo (${when} UTC · quedan ${auto.remainingRequests ?? '?'} req/mes).`,
+          };
+        }
+      }
+    } catch {
+      // Sin live-data.json aún → caer a modo demo
+    }
     return {
       matches: DEMO_MATCHES,
       mode: 'demo',
-      note: 'Modo demo activo · Conecta una API key gratuita en Ajustes para cuotas en vivo.',
+      note: 'Modo demo activo · Conecta una API key gratuita en Ajustes o en GitHub Secrets para cuotas en vivo.',
     };
   }
 
