@@ -25,6 +25,7 @@ import {
 import { runMatchSimulation } from './engine/monteCarlo';
 import { evaluateAllProps, evaluateMatchMarkets } from './engine/marketEval';
 import { formatEv, formatPct } from './engine/probability';
+import { formatKickoffLocal } from './utils/time';
 import { MatchDetail } from './components/MatchDetail';
 import { PropsExplorer } from './components/PropsExplorer';
 import { BankrollView } from './components/BankrollView';
@@ -45,6 +46,7 @@ export default function App() {
   const [selectedMatchId, setSelectedMatchId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [onlyValue, setOnlyValue] = useState(false);
+  const [onlyLive, setOnlyLive] = useState(false);
   const [sortBy, setSortBy] = useState<'ev' | 'prob'>('ev');
   const [showCustomModal, setShowCustomModal] = useState(false);
 
@@ -139,6 +141,7 @@ export default function App() {
     const q = searchQuery.trim().toLowerCase();
     const list = enrichedMatches.filter(({ match, best }) => {
       if (selectedLeague !== 'all' && match.leagueId !== selectedLeague) return false;
+      if (onlyLive && match.matchStatus !== 'live') return false;
       if (onlyValue && (!best || best.evPct < 3)) return false;
       if (q) {
         const hay = `${match.homeTeam} ${match.awayTeam} ${match.leagueName} ${match.country} ${match.playerProps
@@ -153,7 +156,7 @@ export default function App() {
         ? (b.best?.evPct ?? -999) - (a.best?.evPct ?? -999)
         : b.maxWinProb - a.maxWinProb
     );
-  }, [enrichedMatches, selectedLeague, onlyValue, searchQuery, sortBy]);
+  }, [enrichedMatches, selectedLeague, onlyLive, onlyValue, searchQuery, sortBy]);
 
   const topEvCount = useMemo(
     () => enrichedMatches.filter((m) => m.best && m.best.evPct >= 3).length,
@@ -316,6 +319,12 @@ export default function App() {
                 />
               </div>
               <button
+                className={`btn-ghost ${onlyLive ? 'active' : ''}`}
+                onClick={() => setOnlyLive((v) => !v)}
+              >
+                <span className="live-dot" /> Solo EN VIVO
+              </button>
+              <button
                 className={`btn-ghost ${onlyValue ? 'active' : ''}`}
                 onClick={() => setOnlyValue((v) => !v)}
               >
@@ -366,7 +375,13 @@ export default function App() {
                     >
                       <div className="match-card-top">
                         <span className="badge badge-sport">{match.leagueName}</span>
-                        <span className="mono">{match.country}</span>
+                        {match.matchStatus === 'live' ? (
+                          <span className="live-pill">
+                            <span className="live-dot" /> EN VIVO
+                          </span>
+                        ) : (
+                          <span className="mono">{formatKickoffLocal(match.kickoffIso)}</span>
+                        )}
                       </div>
 
                       <div className="match-teams">
@@ -375,7 +390,11 @@ export default function App() {
                           <div className="team-prob">{formatPct(sim.homeWin)}</div>
                         </div>
                         <div style={{ textAlign: 'center', fontSize: 11, color: 'var(--fg-subtle)' }}>
-                          {sim.sport === 'football' ? (
+                          {match.liveScore ? (
+                            <div className="score-inline">
+                              {match.liveScore.home} - {match.liveScore.away}
+                            </div>
+                          ) : sim.sport === 'football' ? (
                             <>
                               <div>Empate</div>
                               <div className="mono" style={{ color: 'var(--fg-muted)' }}>

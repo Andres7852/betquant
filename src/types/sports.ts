@@ -95,6 +95,12 @@ export interface MatchItem {
   awayTeam: string;
   kickoffIso: string;
   venue: string;
+  matchStatus?: 'upcoming' | 'live' | 'finished';
+  liveScore?: {
+    home: number;
+    away: number;
+    clock?: string;
+  };
   footballStats?: {
     home: FootballTeamStats;
     away: FootballTeamStats;

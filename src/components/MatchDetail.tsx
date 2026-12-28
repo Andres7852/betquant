@@ -34,6 +34,7 @@ import {
   formatPct,
   propOverProbability,
 } from '../engine/probability';
+import { formatKickoffLocal } from '../utils/time';
 
 interface MatchDetailProps {
   match: MatchItem;
@@ -125,8 +126,17 @@ export function MatchDetail({
           >
             <ArrowLeft size={14} /> Volver a partidos
           </button>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4, flexWrap: 'wrap' }}>
             <span className="badge badge-sport">{match.leagueName}</span>
+            {match.matchStatus === 'live' ? (
+              <span className="live-pill">
+                <span className="live-dot" /> EN VIVO
+              </span>
+            ) : (
+              <span className="mono" style={{ fontSize: 12, color: 'var(--accent)' }}>
+                {formatKickoffLocal(match.kickoffIso)}
+              </span>
+            )}
             <span style={{ fontSize: 12, color: 'var(--fg-muted)' }}>
               {match.venue} · {match.country}
             </span>
@@ -257,6 +267,22 @@ export function MatchDetail({
               />
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Marcador en vivo si el partido está en curso */}
+      {match.liveScore && (
+        <div className="scoreboard-banner">
+          <div style={{ fontWeight: 700, fontSize: 16 }}>{match.homeTeam}</div>
+          <div style={{ textAlign: 'center' }}>
+            <span className="live-pill" style={{ marginBottom: 4 }}>
+              <span className="live-dot" /> {match.liveScore.clock ?? 'EN VIVO'}
+            </span>
+            <div className="scoreboard-score">
+              {match.liveScore.home} - {match.liveScore.away}
+            </div>
+          </div>
+          <div style={{ fontWeight: 700, fontSize: 16, textAlign: 'right' }}>{match.awayTeam}</div>
         </div>
       )}
 
