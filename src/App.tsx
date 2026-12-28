@@ -301,30 +301,32 @@ export default function App() {
               </div>
             </div>
 
-            <div className="kpi-grid">
-              <div className="kpi-card">
-                <div className="kpi-label">Partidos analizados</div>
-                <div className="kpi-value">{matches.length}</div>
-                <div className="kpi-sub">9 ligas fútbol + NBA</div>
+            <div className="metric-strip">
+              <div className="metric-cell">
+                <div className="metric-label">Partidos vigentes</div>
+                <div className="metric-val">{matches.length}</div>
+                <div className="metric-meta">9 ligas fútbol + NBA</div>
               </div>
-              <div className="kpi-card">
-                <div className="kpi-label">Señales +EV (≥3%)</div>
-                <div className="kpi-value accent">{topEvCount}</div>
-                <div className="kpi-sub">Comparando cuota vs. modelo</div>
+              <div className="metric-cell">
+                <div className="metric-label">Señales +EV (≥3%)</div>
+                <div className="metric-val accent">{topEvCount}</div>
+                <div className="metric-meta">Cuota real vs. modelo</div>
               </div>
-              <div className="kpi-card">
-                <div className="kpi-label">Mejor Prop del día</div>
-                <div className="kpi-value" style={{ fontSize: 16 }}>
+              <div className="metric-cell">
+                <div className="metric-label">Top Player Prop</div>
+                <div className="metric-val" style={{ fontSize: 15 }}>
                   {topProp ? topProp.playerName : '—'}
                 </div>
-                <div className="kpi-sub mono" style={{ color: 'var(--accent)' }}>
-                  {topProp ? `${formatEv(topProp.evPct)} · ${topProp.statLabel}` : ''}
+                <div className="metric-meta mono" style={{ color: 'var(--accent-text)' }}>
+                  {topProp ? `${formatEv(topProp.evPct)} · ${topProp.statLabel}` : 'Sin props hoy'}
                 </div>
               </div>
-              <div className="kpi-card">
-                <div className="kpi-label">Banca activa</div>
-                <div className="kpi-value">${bankroll.toFixed(0)}</div>
-                <div className="kpi-sub">{bets.length} apuestas · Kelly {kellyFraction === 1 ? 'Full' : `1/${Math.round(1 / kellyFraction)}`}</div>
+              <div className="metric-cell">
+                <div className="metric-label">Banca activa</div>
+                <div className="metric-val">${bankroll.toFixed(0)}</div>
+                <div className="metric-meta">
+                  {bets.length} reg. · Kelly {kellyFraction === 1 ? 'Full' : `1/${Math.round(1 / kellyFraction)}`}
+                </div>
               </div>
             </div>
 
@@ -379,7 +381,15 @@ export default function App() {
                 No se encontraron partidos con esos filtros. Prueba limpiar la búsqueda o crear un partido manual.
               </div>
             ) : (
-              <div className="matches-grid">
+              <div className="ledger-wrap">
+                <div className="ledger-head">
+                  <div>Hora / Liga</div>
+                  <div>Partido</div>
+                  <div>Prob. Modelo</div>
+                  <div>Cuotas (1/X/2)</div>
+                  <div>Mejor Pick</div>
+                  <div style={{ textAlign: 'right' }}>Edge EV%</div>
+                </div>
                 {filteredMatches.map(({ match, sim, best }) => {
                   const badgeClass =
                     best && best.evPct >= 3
@@ -387,84 +397,76 @@ export default function App() {
                       : best && best.evPct >= -1.5
                       ? 'badge-ev-neu'
                       : 'badge-ev-neg';
+                  const mainMarkets = match.markets.filter((m) => m.vigGroup);
 
                   return (
                     <button
                       key={match.id}
-                      className="match-card"
+                      className="ledger-row"
                       onClick={() => openMatch(match.id)}
                     >
-                      <div className="match-card-top">
-                        <span className="badge badge-sport">{match.leagueName}</span>
+                      <div className="ledger-time">
                         {match.matchStatus === 'live' ? (
                           <span className="live-pill">
                             <span className="live-dot" /> EN VIVO
                           </span>
                         ) : (
-                          <span className="mono">{formatKickoffLocal(match.kickoffIso)}</span>
+                          <span className="mono" style={{ fontSize: 12, color: 'var(--fg)' }}>
+                            {formatKickoffLocal(match.kickoffIso)}
+                          </span>
                         )}
+                        <span className="ledger-league">{match.leagueName}</span>
                       </div>
 
-                      <div className="match-teams">
-                        <div className="team-block">
-                          <div className="team-name">{match.homeTeam}</div>
-                          <div className="team-prob">{formatPct(sim.homeWin)}</div>
-                        </div>
-                        <div style={{ textAlign: 'center', fontSize: 11, color: 'var(--fg-subtle)' }}>
-                          {match.liveScore ? (
-                            <div className="score-inline">
-                              {match.liveScore.home} - {match.liveScore.away}
-                            </div>
-                          ) : sim.sport === 'football' ? (
-                            <>
-                              <div>Empate</div>
-                              <div className="mono" style={{ color: 'var(--fg-muted)' }}>
-                                {formatPct(sim.draw)}
-                              </div>
-                            </>
-                          ) : (
-                            <div>VS</div>
+                      <div className="ledger-match">
+                        <div className="ledger-team-line">
+                          <span>{match.homeTeam}</span>
+                          {match.liveScore && (
+                            <span className="ledger-score">{match.liveScore.home}</span>
                           )}
                         </div>
-                        <div className="team-block" style={{ textAlign: 'right' }}>
-                          <div className="team-name">{match.awayTeam}</div>
-                          <div className="team-prob">{formatPct(sim.awayWin)}</div>
+                        <div className="ledger-team-line" style={{ color: 'var(--fg-muted)', fontWeight: 500 }}>
+                          <span>{match.awayTeam}</span>
+                          {match.liveScore && (
+                            <span className="ledger-score">{match.liveScore.away}</span>
+                          )}
                         </div>
                       </div>
 
-                      <div className="prob-bar">
-                        <div
-                          className="prob-seg-home"
-                          style={{ width: `${sim.homeWin * 100}%` }}
-                        />
-                        {sim.sport === 'football' && (
-                          <div
-                            className="prob-seg-draw"
-                            style={{ width: `${sim.draw * 100}%` }}
-                          />
-                        )}
-                        <div
-                          className="prob-seg-away"
-                          style={{ width: `${sim.awayWin * 100}%` }}
-                        />
+                      <div className="ledger-probs">
+                        <div className="ledger-prob-nums">
+                          <span style={{ color: 'var(--accent-text)' }}>{formatPct(sim.homeWin, 0)}</span>
+                          {sim.sport === 'football' && <span>{formatPct(sim.draw, 0)}</span>}
+                          <span style={{ color: 'var(--info)' }}>{formatPct(sim.awayWin, 0)}</span>
+                        </div>
+                        <div className="prob-bar">
+                          <div className="prob-seg-home" style={{ width: `${sim.homeWin * 100}%` }} />
+                          {sim.sport === 'football' && (
+                            <div className="prob-seg-draw" style={{ width: `${sim.draw * 100}%` }} />
+                          )}
+                          <div className="prob-seg-away" style={{ width: `${sim.awayWin * 100}%` }} />
+                        </div>
                       </div>
 
-                      <div className="match-best-pick">
-                        <div style={{ minWidth: 0 }}>
-                          <span style={{ color: 'var(--fg-muted)', fontSize: 11.5 }}>
-                            {best ? `${best.option.market}: ` : ''}
-                          </span>
-                          <strong style={{ fontSize: 12.5 }}>
-                            {best ? best.option.selection : 'Ver análisis'}
-                          </strong>
-                        </div>
-                        {best && (
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                            <span className="mono" style={{ color: 'var(--fg-muted)' }}>
-                              @{best.option.odds.toFixed(2)}
-                            </span>
-                            <span className={`badge ${badgeClass}`}>{formatEv(best.evPct)}</span>
+                      <div className="ledger-odds">
+                        {mainMarkets.slice(0, 3).map((m, idx) => (
+                          <div className="odd-box" key={m.id}>
+                            <span>{idx === 0 ? '1' : mainMarkets.length === 3 && idx === 1 ? 'X' : '2'}</span>
+                            {m.odds.toFixed(2)}
                           </div>
+                        ))}
+                      </div>
+
+                      <div className="ledger-pick">
+                        <strong>{best ? best.option.selection : 'Ver simulación'}</strong>
+                        <span>
+                          {best ? `${best.option.market} · @${best.option.odds.toFixed(2)}` : match.venue}
+                        </span>
+                      </div>
+
+                      <div className="ledger-ev">
+                        {best && (
+                          <span className={`badge ${badgeClass}`}>{formatEv(best.evPct)}</span>
                         )}
                       </div>
                     </button>

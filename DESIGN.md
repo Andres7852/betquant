@@ -1,34 +1,23 @@
 # BetQuant — DESIGN.md
 
 ## Visual Direction
-Precision quantitative sports-analytics terminal inspired by institutional fintech dashboards. Clean **Slate Gray + Electric Blue** hierarchy — crisp depth without harsh pure black or generic glowing gradients.
+**Institutional Sports-Quant Terminal** (inspired by Pinnacle / Bloomberg / Linear dark). Zero generic AI SaaS clichés: no radial background glows, no gradient buttons, no box-shadow halos, and no repetitive 4-box floating KPI cards.
 
-## Color Tokens
-| Role | Token | Value |
-| --- | --- | --- |
-| Canvas Background | `--bg` | `#0d1321` (rich slate-navy) |
-| Surface | `--surface` | `#141c2e` |
-| Surface Raised | `--surface-raised` | `#1b253b` |
-| Surface Hover | `--surface-hover` | `#222e49` |
-| Border Subtle | `--border` | `#27344e` |
-| Border Strong | `--border-strong` | `#364769` |
-| Primary Ink | `--fg` | `#f8fafc` |
-| Secondary Ink | `--fg-muted` | `#9fb0c7` |
-| Subtle Ink | `--fg-subtle` | `#6c7f99` |
-| Primary Accent | `--accent` | `#3b82f6` (Electric Blue) |
-| Accent Strong | `--accent-strong` | `#2563eb` (Cobalt) |
-| Accent Light | `--accent-text` | `#60a5fa` |
-| Edge / +EV | `--success` | `#10b981` (Emerald) |
-| Caution / Fair | `--warn` | `#f59e0b` (Amber) |
-| Live / -EV | `--danger` | `#ef4444` (Rose) |
+## Color Roles (Flat Slate Gray + Cobalt Blue)
+- Canvas: `#0c111b` (solid flat slate-navy)
+- Surface / Rail: `#111827`
+- Raised / Hover: `#1a2234`
+- Hairline Border: `#1f2937` (strong: `#334155`)
+- Ink Primary: `#f1f5f9` · Secondary: `#94a3b8` · Muted: `#64748b`
+- Accent (strictly flat): `#2563eb` fill / `#3b82f6` active border & bar / `#60a5fa` text
+- Semantic: `#10b981` (+EV) · `#f59e0b` (fair) · `#ef4444` (LIVE / -EV)
+
+## Composition & Radius
+- Crisp `4px–6px` radii, hairline `1px` dividers instead of nested boxes.
+- Single horizontal summary strip replacing floating KPI boxes.
+- High-density interactive **Odds & Probability Ledger** (table rows on desktop, compact stacked rows on mobile) so the eye scans teams, local time, win probabilities, odds, and +EV edge immediately.
 
 ## Typography
-- Display / Headings: `Space Grotesk` (600–700, `-0.025em` tracking)
-- Body UI: `DM Sans` (400–600)
-- Data / Odds / Scores: `JetBrains Mono` (`tabular-nums`)
-
-## Motion
-- Staggered card entrance (`fadeSlideUp`, 340ms `cubic-bezier(0.22, 1, 0.36, 1)`)
-- Subtle hover lift (`translateY(-2px)` + crisp `#3b82f6` border tint)
-- View crossfade (`viewEnter`, 220ms)
-- Full `prefers-reduced-motion` support.
+- Display: `Space Grotesk` (`-0.025em` tracking)
+- UI Body: `DM Sans`
+- Numbers / Odds / Scores / EV: `JetBrains Mono` (`tabular-nums`)
