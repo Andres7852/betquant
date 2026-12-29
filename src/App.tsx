@@ -25,6 +25,11 @@ import {
 } from './services/apiAdapters';
 import { runMatchSimulation } from './engine/monteCarlo';
 import { evaluateAllProps, evaluateMatchMarkets } from './engine/marketEval';
+import {
+  buildBackupPayload,
+  downloadBackupJson,
+  parseBackupJson,
+} from './services/cloudSync';
 import { formatEv, formatPct } from './engine/probability';
 import { formatKickoffLocal } from './utils/time';
 import { MatchDetail } from './components/MatchDetail';
@@ -509,6 +514,28 @@ export default function App() {
               setBets((prev) => prev.map((b) => (b.id === id ? { ...b, status } : b)))
             }
             onDeleteBet={(id) => setBets((prev) => prev.filter((b) => b.id !== id))}
+            onExportBackup={() => {
+              const payload = buildBackupPayload({
+                bankroll,
+                kellyFraction,
+                bets,
+                customMatches,
+              });
+              downloadBackupJson(payload);
+              showToast('Respaldo JSON descargado');
+            }}
+            onImportBackup={(rawJson) => {
+              try {
+                const data = parseBackupJson(rawJson);
+                setBankroll(data.bankroll);
+                setKellyFraction(data.kellyFraction);
+                setBets(data.bets);
+                setCustomMatches(data.customMatches);
+                showToast(`Respaldo cargado (${data.bets.length} apuestas)`);
+              } catch (err) {
+                showToast(err instanceof Error ? err.message : 'No se pudo importar el archivo');
+              }
+            }}
           />
         )}
 

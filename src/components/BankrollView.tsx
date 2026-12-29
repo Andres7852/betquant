@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Check, Plus, Trash2, TrendingUp, X } from 'lucide-react';
+import { useMemo, useRef, useState } from 'react';
+import { Check, Download, Plus, Trash2, TrendingUp, Upload, X } from 'lucide-react';
 import {
   Area,
   AreaChart,
@@ -20,6 +20,8 @@ interface BankrollViewProps {
   onAddManualBet: (bet: Omit<BetEntry, 'id' | 'date' | 'status'>) => void;
   onUpdateStatus: (id: string, status: BetEntry['status']) => void;
   onDeleteBet: (id: string) => void;
+  onExportBackup?: () => void;
+  onImportBackup?: (rawJson: string) => void;
 }
 
 export function BankrollView({
@@ -31,7 +33,10 @@ export function BankrollView({
   onAddManualBet,
   onUpdateStatus,
   onDeleteBet,
+  onExportBackup,
+  onImportBackup,
 }: BankrollViewProps) {
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [matchLabel, setMatchLabel] = useState('');
   const [leagueName, setLeagueName] = useState('Premier League');
   const [selection, setSelection] = useState('');
@@ -117,6 +122,35 @@ export function BankrollView({
               onChange={(e) => setBankroll(Math.max(10, Number(e.target.value) || 0))}
             />
           </div>
+          {onExportBackup && (
+            <button type="button" className="btn-ghost" onClick={onExportBackup} title="Exportar respaldo JSON">
+              <Download size={14} /> Exportar
+            </button>
+          )}
+          {onImportBackup && (
+            <>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="application/json,.json"
+                style={{ display: 'none' }}
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  void file.text().then((text) => onImportBackup(text));
+                  e.target.value = '';
+                }}
+              />
+              <button
+                type="button"
+                className="btn-ghost"
+                onClick={() => fileInputRef.current?.click()}
+                title="Importar respaldo JSON"
+              >
+                <Upload size={14} /> Importar
+              </button>
+            </>
+          )}
         </div>
       </div>
 

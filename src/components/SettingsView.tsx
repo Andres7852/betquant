@@ -55,6 +55,8 @@ export function SettingsView({
           <div className="field">
             <label>The Odds API (cuotas · 500 req/mes gratis)</label>
             <input
+              type="password"
+              autoComplete="off"
               className="input mono"
               placeholder="Pega tu key de the-odds-api.com"
               value={draft.oddsApiKey}
@@ -64,6 +66,8 @@ export function SettingsView({
           <div className="field">
             <label>football-data.org (Top 5 Europa + Brasil gratis)</label>
             <input
+              type="password"
+              autoComplete="off"
               className="input mono"
               placeholder="Pega tu key de football-data.org"
               value={draft.footballDataKey}
@@ -73,6 +77,8 @@ export function SettingsView({
           <div className="field">
             <label>API-Football (Colombia, Bélgica, córners · 100/día)</label>
             <input
+              type="password"
+              autoComplete="off"
               className="input mono"
               placeholder="Pega tu key de api-football.com"
               value={draft.apiFootballKey}
@@ -82,6 +88,8 @@ export function SettingsView({
           <div className="field">
             <label>balldontlie (NBA gratis)</label>
             <input
+              type="password"
+              autoComplete="off"
               className="input mono"
               placeholder="Pega tu key de balldontlie.io"
               value={draft.ballDontLieKey}

@@ -27,14 +27,15 @@ export function PropsExplorer({
   const [sportFilter, setSportFilter] = useState<'all' | Sport>('all');
   const [sortBy, setSortBy] = useState<'ev' | 'hitRate'>('ev');
 
+  const allProps = useMemo(() => evaluateAllProps(matches), [matches]);
+
   const rows = useMemo(() => {
-    const all = evaluateAllProps(matches);
     const filtered =
-      sportFilter === 'all' ? all : all.filter((r) => r.sport === sportFilter);
+      sportFilter === 'all' ? allProps : allProps.filter((r) => r.sport === sportFilter);
     return [...filtered].sort((a, b) =>
       sortBy === 'ev' ? b.evPct - a.evPct : b.hitRateLast10 - a.hitRateLast10
     );
-  }, [matches, sportFilter, sortBy]);
+  }, [allProps, sportFilter, sortBy]);
 
   return (
     <div>
@@ -66,7 +67,7 @@ export function PropsExplorer({
           className={`chip ${sportFilter === 'all' ? 'active' : ''}`}
           onClick={() => setSportFilter('all')}
         >
-          Todos ({evaluateAllProps(matches).length})
+          Todos ({allProps.length})
         </button>
         <button
           className={`chip ${sportFilter === 'football' ? 'active' : ''}`}

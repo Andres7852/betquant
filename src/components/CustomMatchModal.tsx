@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Dices, X } from 'lucide-react';
 import type { LeagueId, MatchItem, Sport } from '../types/sports';
 
@@ -25,6 +25,15 @@ export function CustomMatchModal({ open, onClose, onCreate }: CustomMatchModalPr
   const [homeOff, setHomeOff] = useState('117.5');
   const [awayOff, setAwayOff] = useState('114.8');
   const [pace, setPace] = useState('99.5');
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, onClose]);
 
   if (!open) return null;
 
@@ -129,7 +138,7 @@ export function CustomMatchModal({ open, onClose, onCreate }: CustomMatchModalPr
   };
 
   return (
-    <div className="modal-backdrop" onClick={onClose}>
+    <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label="Simular cualquier partido">
       <div className="modal-card" onClick={(e) => e.stopPropagation()}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
           <div>
@@ -138,7 +147,7 @@ export function CustomMatchModal({ open, onClose, onCreate }: CustomMatchModalPr
               Crea un partido de cualquier liga del mundo con tus propios datos y cuotas.
             </p>
           </div>
-          <button className="btn-ghost" onClick={onClose} style={{ padding: 6 }}>
+          <button className="btn-ghost" onClick={onClose} style={{ padding: 6 }} aria-label="Cerrar modal">
             <X size={16} />
           </button>
         </div>
