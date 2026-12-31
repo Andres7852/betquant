@@ -1,27 +1,89 @@
 {
-  "updatedAt": "2026-12-31T02:21:35.426Z",
-  "count": 31,
+  "updatedAt": "2026-12-31T20:28:08.589Z",
+  "count": 46,
   "matches": [
     {
-      "id": "espn-nba-401910220",
+      "id": "espn-nba-401910226",
       "sport": "nba",
       "leagueId": "nba",
       "leagueName": "NBA",
       "country": "EE. UU.",
-      "homeTeam": "Detroit Pistons",
-      "awayTeam": "New Orleans Pelicans",
-      "kickoffIso": "2026-12-31T00:00Z",
-      "venue": "Little Caesars Arena",
+      "homeTeam": "Charlotte Hornets",
+      "awayTeam": "San Antonio Spurs",
+      "kickoffIso": "2026-12-31T18:00Z",
+      "venue": "Spectrum Center",
       "matchStatus": "live",
       "liveScore": {
-        "home": 100,
-        "away": 80,
-        "clock": "6:18 - 4th"
+        "home": 93,
+        "away": 115,
+        "clock": "End of 4th"
       },
       "dataSource": "live",
       "nbaStats": {
         "home": {
-          "offRating": 116.5,
+          "offRating": 112.2,
+          "defRating": 115,
+          "pace": 99.6,
+          "form": [
+            "W",
+            "L",
+            "W",
+            "L",
+            "W"
+          ],
+          "restDays": 1,
+          "injuriesImpact": 0.03
+        },
+        "away": {
+          "offRating": 119.9,
+          "defRating": 110.3,
+          "pace": 99.6,
+          "form": [
+            "W",
+            "L",
+            "W",
+            "L",
+            "W"
+          ],
+          "restDays": 1,
+          "injuriesImpact": 0.03
+        }
+      },
+      "markets": [],
+      "playerProps": [],
+      "expertNotes": [
+        {
+          "source": "ESPN / DraftKings",
+          "tag": "Consenso",
+          "lean": "Programado",
+          "summary": "Récord real — Charlotte Hornets: 14-18 · San Antonio Spurs: 29-6."
+        }
+      ],
+      "keyFactors": [
+        "Récord real: 14-18 vs 29-6",
+        "Sin línea Over/Under aún"
+      ]
+    },
+    {
+      "id": "espn-nba-401910227",
+      "sport": "nba",
+      "leagueId": "nba",
+      "leagueName": "NBA",
+      "country": "EE. UU.",
+      "homeTeam": "Atlanta Hawks",
+      "awayTeam": "Milwaukee Bucks",
+      "kickoffIso": "2026-12-31T20:00Z",
+      "venue": "State Farm Arena",
+      "matchStatus": "live",
+      "liveScore": {
+        "home": 16,
+        "away": 15,
+        "clock": "4:52 - 1st"
+      },
+      "dataSource": "live",
+      "nbaStats": {
+        "home": {
+          "offRating": 116.8,
           "defRating": 113.1,
           "pace": 99.6,
           "form": [
@@ -35,8 +97,8 @@
           "injuriesImpact": 0.03
         },
         "away": {
-          "offRating": 109.5,
-          "defRating": 117.4,
+          "offRating": 108,
+          "defRating": 118.4,
           "pace": 99.6,
           "form": [
             "W",
@@ -56,35 +118,35 @@
           "source": "ESPN / DraftKings",
           "tag": "Consenso",
           "lean": "Programado",
-          "summary": "Récord real — Detroit Pistons: 19-13 · New Orleans Pelicans: 8-26."
+          "summary": "Récord real — Atlanta Hawks: 19-13 · Milwaukee Bucks: 5-29."
         }
       ],
       "keyFactors": [
-        "Récord real: 19-13 vs 8-26",
+        "Récord real: 19-13 vs 5-29",
         "Sin línea Over/Under aún"
       ]
     },
     {
-      "id": "espn-nba-401910221",
+      "id": "espn-nba-401910228",
       "sport": "nba",
       "leagueId": "nba",
       "leagueName": "NBA",
       "country": "EE. UU.",
-      "homeTeam": "Toronto Raptors",
-      "awayTeam": "Washington Wizards",
-      "kickoffIso": "2026-12-31T00:30Z",
-      "venue": "Scotiabank Arena",
+      "homeTeam": "Cleveland Cavaliers",
+      "awayTeam": "LA Clippers",
+      "kickoffIso": "2026-12-31T20:00Z",
+      "venue": "Rocket Arena",
       "matchStatus": "live",
       "liveScore": {
-        "home": 83,
-        "away": 68,
-        "clock": "5:53 - 3rd"
+        "home": 24,
+        "away": 17,
+        "clock": "3:54 - 1st"
       },
       "dataSource": "live",
       "nbaStats": {
         "home": {
-          "offRating": 113,
-          "defRating": 115.3,
+          "offRating": 114.3,
+          "defRating": 114.7,
           "pace": 99.6,
           "form": [
             "W",
@@ -97,8 +159,8 @@
           "injuriesImpact": 0.03
         },
         "away": {
-          "offRating": 112.2,
-          "defRating": 115.8,
+          "offRating": 109.1,
+          "defRating": 118,
           "pace": 99.6,
           "form": [
             "W",
@@ -118,35 +180,35 @@
           "source": "ESPN / DraftKings",
           "tag": "Consenso",
           "lean": "Programado",
-          "summary": "Récord real — Toronto Raptors: 13-19 · Washington Wizards: 12-21."
+          "summary": "Récord real — Cleveland Cavaliers: 15-18 · LA Clippers: 6-26."
         }
       ],
       "keyFactors": [
-        "Récord real: 13-19 vs 12-21",
+        "Récord real: 15-18 vs 6-26",
         "Sin línea Over/Under aún"
       ]
     },
     {
-      "id": "espn-nba-401910222",
+      "id": "espn-nba-401910229",
       "sport": "nba",
       "leagueId": "nba",
       "leagueName": "NBA",
       "country": "EE. UU.",
-      "homeTeam": "Chicago Bulls",
-      "awayTeam": "Boston Celtics",
-      "kickoffIso": "2026-12-31T01:00Z",
-      "venue": "United Center",
+      "homeTeam": "Indiana Pacers",
+      "awayTeam": "Orlando Magic",
+      "kickoffIso": "2026-12-31T20:00Z",
+      "venue": "Gainbridge Fieldhouse",
       "matchStatus": "live",
       "liveScore": {
-        "home": 51,
-        "away": 57,
-        "clock": "End of 3rd"
+        "home": 12,
+        "away": 20,
+        "clock": "3:52 - 1st"
       },
       "dataSource": "live",
       "nbaStats": {
         "home": {
-          "offRating": 111.9,
-          "defRating": 115.3,
+          "offRating": 113.3,
+          "defRating": 114.7,
           "pace": 99.6,
           "form": [
             "W",
@@ -159,8 +221,8 @@
           "injuriesImpact": 0.03
         },
         "away": {
-          "offRating": 118.7,
-          "defRating": 111.2,
+          "offRating": 114.9,
+          "defRating": 113.8,
           "pace": 99.6,
           "form": [
             "W",
@@ -180,155 +242,31 @@
           "source": "ESPN / DraftKings",
           "tag": "Consenso",
           "lean": "Programado",
-          "summary": "Récord real — Chicago Bulls: 13-19 · Boston Celtics: 24-8."
+          "summary": "Récord real — Indiana Pacers: 15-18 · Orlando Magic: 17-15."
         }
       ],
       "keyFactors": [
-        "Récord real: 13-19 vs 24-8",
+        "Récord real: 15-18 vs 17-15",
         "Sin línea Over/Under aún"
       ]
     },
     {
-      "id": "espn-nba-401910223",
+      "id": "espn-nba-401910230",
       "sport": "nba",
       "leagueId": "nba",
       "leagueName": "NBA",
       "country": "EE. UU.",
-      "homeTeam": "Phoenix Suns",
-      "awayTeam": "Philadelphia 76ers",
-      "kickoffIso": "2026-12-31T02:00Z",
-      "venue": "Mortgage Matchup Center",
-      "matchStatus": "live",
-      "liveScore": {
-        "home": 14,
-        "away": 8,
-        "clock": "6:57 - 1st"
-      },
-      "dataSource": "live",
-      "nbaStats": {
-        "home": {
-          "offRating": 113.7,
-          "defRating": 114.2,
-          "pace": 99.6,
-          "form": [
-            "W",
-            "L",
-            "W",
-            "L",
-            "W"
-          ],
-          "restDays": 1,
-          "injuriesImpact": 0.03
-        },
-        "away": {
-          "offRating": 117,
-          "defRating": 112.2,
-          "pace": 99.6,
-          "form": [
-            "W",
-            "L",
-            "W",
-            "L",
-            "W"
-          ],
-          "restDays": 1,
-          "injuriesImpact": 0.03
-        }
-      },
-      "markets": [],
-      "playerProps": [],
-      "expertNotes": [
-        {
-          "source": "ESPN / DraftKings",
-          "tag": "Consenso",
-          "lean": "Programado",
-          "summary": "Récord real — Phoenix Suns: 16-16 · Philadelphia 76ers: 22-11."
-        }
-      ],
-      "keyFactors": [
-        "Récord real: 16-16 vs 22-11",
-        "Sin línea Over/Under aún"
-      ]
-    },
-    {
-      "id": "espn-nba-401910224",
-      "sport": "nba",
-      "leagueId": "nba",
-      "leagueName": "NBA",
-      "country": "EE. UU.",
-      "homeTeam": "Utah Jazz",
-      "awayTeam": "New York Knicks",
-      "kickoffIso": "2026-12-31T02:00Z",
-      "venue": "Delta Center",
-      "matchStatus": "live",
-      "liveScore": {
-        "home": 10,
-        "away": 22,
-        "clock": "7:33 - 1st"
-      },
-      "dataSource": "live",
-      "nbaStats": {
-        "home": {
-          "offRating": 110.4,
-          "defRating": 116.9,
-          "pace": 99.6,
-          "form": [
-            "W",
-            "L",
-            "W",
-            "L",
-            "W"
-          ],
-          "restDays": 1,
-          "injuriesImpact": 0.03
-        },
-        "away": {
-          "offRating": 114.8,
-          "defRating": 114.2,
-          "pace": 99.6,
-          "form": [
-            "W",
-            "L",
-            "W",
-            "L",
-            "W"
-          ],
-          "restDays": 1,
-          "injuriesImpact": 0.03
-        }
-      },
-      "markets": [],
-      "playerProps": [],
-      "expertNotes": [
-        {
-          "source": "ESPN / DraftKings",
-          "tag": "Consenso",
-          "lean": "Programado",
-          "summary": "Récord real — Utah Jazz: 9-24 · New York Knicks: 16-16."
-        }
-      ],
-      "keyFactors": [
-        "Récord real: 9-24 vs 16-16",
-        "Sin línea Over/Under aún"
-      ]
-    },
-    {
-      "id": "espn-nba-401910225",
-      "sport": "nba",
-      "leagueId": "nba",
-      "leagueName": "NBA",
-      "country": "EE. UU.",
-      "homeTeam": "Golden State Warriors",
-      "awayTeam": "Houston Rockets",
-      "kickoffIso": "2026-12-31T03:00Z",
-      "venue": "Chase Center",
+      "homeTeam": "Minnesota Timberwolves",
+      "awayTeam": "Denver Nuggets",
+      "kickoffIso": "2026-12-31T21:00Z",
+      "venue": "Target Center",
       "matchStatus": "upcoming",
       "dataSource": "live",
       "nbaStats": {
         "home": {
-          "offRating": 113.1,
-          "defRating": 114.4,
-          "pace": 96.7,
+          "offRating": 116,
+          "defRating": 112.4,
+          "pace": 101.1,
           "form": [
             "W",
             "L",
@@ -340,9 +278,9 @@
           "injuriesImpact": 0.03
         },
         "away": {
-          "offRating": 117.7,
-          "defRating": 112,
-          "pace": 96.7,
+          "offRating": 115.6,
+          "defRating": 113.2,
+          "pace": 101.1,
           "form": [
             "W",
             "L",
@@ -356,131 +294,320 @@
       },
       "markets": [
         {
-          "id": "espn-nba-401910225-ml1",
+          "id": "espn-nba-401910230-ml1",
           "category": "main",
           "market": "Moneyline",
-          "selection": "Golden State Warriors",
-          "odds": 2.55,
+          "selection": "Minnesota Timberwolves",
+          "odds": 2.05,
           "bookmaker": "DraftKings",
           "vigGroup": "ml"
         },
         {
-          "id": "espn-nba-401910225-ml2",
+          "id": "espn-nba-401910230-ml2",
           "category": "main",
           "market": "Moneyline",
-          "selection": "Houston Rockets",
-          "odds": 1.54,
+          "selection": "Denver Nuggets",
+          "odds": 1.8,
           "bookmaker": "DraftKings",
           "vigGroup": "ml"
         },
         {
-          "id": "espn-nba-401910225-ou",
+          "id": "espn-nba-401910230-ou",
           "category": "goals",
           "market": "Total Puntos",
-          "selection": "Más de 219.5",
-          "odds": 1.91,
+          "selection": "Más de 229.5",
+          "odds": 1.89,
           "bookmaker": "DraftKings"
         },
         {
-          "id": "espn-nba-401910225-spr",
+          "id": "espn-nba-401910230-spr",
           "category": "handicap",
           "market": "Hándicap (Spread)",
-          "selection": "Golden State Warriors +4.5",
-          "odds": 1.9,
+          "selection": "Minnesota Timberwolves +1.5",
+          "odds": 1.95,
           "bookmaker": "DraftKings"
         }
       ],
       "playerProps": [
         {
-          "id": "espn-nba-401910225-home-pointsPerGame",
-          "name": "Yaxel Lendeborg",
+          "id": "espn-nba-401910230-home-pointsPerGame",
+          "name": "LaMelo Ball",
           "team": "home",
-          "teamName": "Golden State Warriors",
-          "position": "F",
+          "teamName": "Minnesota Timberwolves",
+          "position": "G",
           "statLabel": "Puntos (17.5+)",
-          "streakText": "Promedio real temporada: 18.4 PUN/juego",
+          "streakText": "Promedio real temporada: 18.8 PUN/juego",
           "line": 17.5,
-          "average": 18.4,
+          "average": 18.8,
           "stdDev": 5.8,
-          "hitRateLast10": 0.6659999999999998,
+          "hitRateLast10": 0.7220000000000002,
           "oddsOver": 1.88,
           "bookmaker": "DraftKings",
           "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
         },
         {
-          "id": "espn-nba-401910225-home-reboundsPerGame",
-          "name": "Yaxel Lendeborg",
+          "id": "espn-nba-401910230-home-reboundsPerGame",
+          "name": "Rudy Gobert",
           "team": "home",
-          "teamName": "Golden State Warriors",
-          "position": "F",
-          "statLabel": "Rebotes (6.5+)",
-          "streakText": "Promedio real temporada: 7.2 REB/juego",
-          "line": 6.5,
-          "average": 7.2,
-          "stdDev": 2.7,
-          "hitRateLast10": 0.6380000000000001,
-          "oddsOver": 1.88,
-          "bookmaker": "DraftKings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910225-home-assistsPerGame",
-          "name": "Yaxel Lendeborg",
-          "team": "home",
-          "teamName": "Golden State Warriors",
-          "position": "F",
-          "statLabel": "Asistencias (3.5+)",
-          "streakText": "Promedio real temporada: 4.3 ASI/juego",
-          "line": 3.5,
-          "average": 4.3,
-          "stdDev": 2.3,
-          "hitRateLast10": 0.652,
-          "oddsOver": 1.88,
-          "bookmaker": "DraftKings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910225-away-pointsPerGame",
-          "name": "Alperen Sengun",
-          "team": "away",
-          "teamName": "Houston Rockets",
+          "teamName": "Minnesota Timberwolves",
           "position": "C",
-          "statLabel": "Puntos (22.5+)",
-          "streakText": "Promedio real temporada: 23.2 PUN/juego",
-          "line": 22.5,
-          "average": 23.2,
-          "stdDev": 5.8,
-          "hitRateLast10": 0.6379999999999999,
+          "statLabel": "Rebotes (9.5+)",
+          "streakText": "Promedio real temporada: 10.9 REB/juego",
+          "line": 9.5,
+          "average": 10.9,
+          "stdDev": 2.7,
+          "hitRateLast10": 0.7360000000000001,
           "oddsOver": 1.88,
           "bookmaker": "DraftKings",
           "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
         },
         {
-          "id": "espn-nba-401910225-away-reboundsPerGame",
-          "name": "Alperen Sengun",
+          "id": "espn-nba-401910230-home-assistsPerGame",
+          "name": "LaMelo Ball",
+          "team": "home",
+          "teamName": "Minnesota Timberwolves",
+          "position": "G",
+          "statLabel": "Asistencias (5.5+)",
+          "streakText": "Promedio real temporada: 6.4 ASI/juego",
+          "line": 5.5,
+          "average": 6.4,
+          "stdDev": 2.3,
+          "hitRateLast10": 0.6660000000000001,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        },
+        {
+          "id": "espn-nba-401910230-away-pointsPerGame",
+          "name": "Jamal Murray",
           "team": "away",
-          "teamName": "Houston Rockets",
+          "teamName": "Denver Nuggets",
+          "position": "G",
+          "statLabel": "Puntos (25.5+)",
+          "streakText": "Promedio real temporada: 26.3 PUN/juego",
+          "line": 25.5,
+          "average": 26.3,
+          "stdDev": 5.8,
+          "hitRateLast10": 0.6520000000000001,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        },
+        {
+          "id": "espn-nba-401910230-away-reboundsPerGame",
+          "name": "Nikola Jokic",
+          "team": "away",
+          "teamName": "Denver Nuggets",
           "position": "C",
           "statLabel": "Rebotes (8.5+)",
-          "streakText": "Promedio real temporada: 9.2 REB/juego",
+          "streakText": "Promedio real temporada: 9.9 REB/juego",
           "line": 8.5,
-          "average": 9.2,
+          "average": 9.9,
           "stdDev": 2.7,
-          "hitRateLast10": 0.6379999999999999,
+          "hitRateLast10": 0.7360000000000001,
           "oddsOver": 1.88,
           "bookmaker": "DraftKings",
           "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
         },
         {
-          "id": "espn-nba-401910225-away-assistsPerGame",
-          "name": "Alperen Sengun",
+          "id": "espn-nba-401910230-away-assistsPerGame",
+          "name": "Nikola Jokic",
           "team": "away",
-          "teamName": "Houston Rockets",
+          "teamName": "Denver Nuggets",
           "position": "C",
+          "statLabel": "Asistencias (7.5+)",
+          "streakText": "Promedio real temporada: 8.9 ASI/juego",
+          "line": 7.5,
+          "average": 8.9,
+          "stdDev": 2.3,
+          "hitRateLast10": 0.7360000000000001,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        }
+      ],
+      "expertNotes": [
+        {
+          "source": "ESPN / DraftKings",
+          "tag": "Consenso",
+          "lean": "Línea real: DEN -1.5",
+          "summary": "Récord real — Minnesota Timberwolves: 22-12 · Denver Nuggets: 18-13."
+        }
+      ],
+      "keyFactors": [
+        "Récord real: 22-12 vs 18-13",
+        "Total DraftKings: 229.5 pts"
+      ]
+    },
+    {
+      "id": "espn-nba-401910231",
+      "sport": "nba",
+      "leagueId": "nba",
+      "leagueName": "NBA",
+      "country": "EE. UU.",
+      "homeTeam": "Sacramento Kings",
+      "awayTeam": "Brooklyn Nets",
+      "kickoffIso": "2026-12-31T23:00Z",
+      "venue": "Golden 1 Center",
+      "matchStatus": "upcoming",
+      "dataSource": "live",
+      "nbaStats": {
+        "home": {
+          "offRating": 107.9,
+          "defRating": 118.7,
+          "pace": 98.9,
+          "form": [
+            "W",
+            "L",
+            "W",
+            "L",
+            "W"
+          ],
+          "restDays": 1,
+          "injuriesImpact": 0.03
+        },
+        "away": {
+          "offRating": 113.4,
+          "defRating": 115.8,
+          "pace": 98.9,
+          "form": [
+            "W",
+            "L",
+            "W",
+            "L",
+            "W"
+          ],
+          "restDays": 1,
+          "injuriesImpact": 0.03
+        }
+      },
+      "markets": [
+        {
+          "id": "espn-nba-401910231-ml1",
+          "category": "main",
+          "market": "Moneyline",
+          "selection": "Sacramento Kings",
+          "odds": 2.64,
+          "bookmaker": "DraftKings",
+          "vigGroup": "ml"
+        },
+        {
+          "id": "espn-nba-401910231-ml2",
+          "category": "main",
+          "market": "Moneyline",
+          "selection": "Brooklyn Nets",
+          "odds": 1.51,
+          "bookmaker": "DraftKings",
+          "vigGroup": "ml"
+        },
+        {
+          "id": "espn-nba-401910231-ou",
+          "category": "goals",
+          "market": "Total Puntos",
+          "selection": "Más de 224.5",
+          "odds": 1.93,
+          "bookmaker": "DraftKings"
+        },
+        {
+          "id": "espn-nba-401910231-spr",
+          "category": "handicap",
+          "market": "Hándicap (Spread)",
+          "selection": "Sacramento Kings +5.5",
+          "odds": 1.85,
+          "bookmaker": "DraftKings"
+        }
+      ],
+      "playerProps": [
+        {
+          "id": "espn-nba-401910231-home-pointsPerGame",
+          "name": "Darius Acuff Jr.",
+          "team": "home",
+          "teamName": "Sacramento Kings",
+          "position": "G",
+          "statLabel": "Puntos (23.5+)",
+          "streakText": "Promedio real temporada: 24.6 PUN/juego",
+          "line": 23.5,
+          "average": 24.6,
+          "stdDev": 5.8,
+          "hitRateLast10": 0.6940000000000003,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        },
+        {
+          "id": "espn-nba-401910231-home-reboundsPerGame",
+          "name": "Domantas Sabonis",
+          "team": "home",
+          "teamName": "Sacramento Kings",
+          "position": "F",
+          "statLabel": "Rebotes (11.5+)",
+          "streakText": "Promedio real temporada: 12.6 REB/juego",
+          "line": 11.5,
+          "average": 12.6,
+          "stdDev": 2.7,
+          "hitRateLast10": 0.694,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        },
+        {
+          "id": "espn-nba-401910231-home-assistsPerGame",
+          "name": "Darius Acuff Jr.",
+          "team": "home",
+          "teamName": "Sacramento Kings",
+          "position": "G",
           "statLabel": "Asistencias (6.5+)",
-          "streakText": "Promedio real temporada: 7.2 ASI/juego",
+          "streakText": "Promedio real temporada: 7.1 ASI/juego",
           "line": 6.5,
-          "average": 7.2,
+          "average": 7.1,
+          "stdDev": 2.3,
+          "hitRateLast10": 0.624,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        },
+        {
+          "id": "espn-nba-401910231-away-pointsPerGame",
+          "name": "Julius Randle",
+          "team": "away",
+          "teamName": "Brooklyn Nets",
+          "position": "F",
+          "statLabel": "Puntos (21.5+)",
+          "streakText": "Promedio real temporada: 22.6 PUN/juego",
+          "line": 21.5,
+          "average": 22.6,
+          "stdDev": 5.8,
+          "hitRateLast10": 0.6940000000000003,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        },
+        {
+          "id": "espn-nba-401910231-away-reboundsPerGame",
+          "name": "Day'Ron Sharpe",
+          "team": "away",
+          "teamName": "Brooklyn Nets",
+          "position": "C",
+          "statLabel": "Rebotes (7.5+)",
+          "streakText": "Promedio real temporada: 8.0 REB/juego",
+          "line": 7.5,
+          "average": 8,
+          "stdDev": 2.7,
+          "hitRateLast10": 0.6100000000000001,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        },
+        {
+          "id": "espn-nba-401910231-away-assistsPerGame",
+          "name": "Julius Randle",
+          "team": "away",
+          "teamName": "Brooklyn Nets",
+          "position": "F",
+          "statLabel": "Asistencias (3.5+)",
+          "streakText": "Promedio real temporada: 4.2 ASI/juego",
+          "line": 3.5,
+          "average": 4.2,
           "stdDev": 2.3,
           "hitRateLast10": 0.6380000000000001,
           "oddsOver": 1.88,
@@ -492,13 +619,675 @@
         {
           "source": "ESPN / DraftKings",
           "tag": "Consenso",
-          "lean": "Línea real: HOU -4.5",
-          "summary": "Récord real — Golden State Warriors: 16-17 · Houston Rockets: 22-10."
+          "lean": "Línea real: BKN -5.5",
+          "summary": "Récord real — Sacramento Kings: 4-27 · Brooklyn Nets: 12-21."
         }
       ],
       "keyFactors": [
-        "Récord real: 16-17 vs 22-10",
-        "Total DraftKings: 219.5 pts"
+        "Récord real: 4-27 vs 12-21",
+        "Total DraftKings: 224.5 pts"
+      ]
+    },
+    {
+      "id": "espn-nba-401910232",
+      "sport": "nba",
+      "leagueId": "nba",
+      "leagueName": "NBA",
+      "country": "EE. UU.",
+      "homeTeam": "New Orleans Pelicans",
+      "awayTeam": "Los Angeles Lakers",
+      "kickoffIso": "2027-01-01T01:00Z",
+      "venue": "Smoothie King Center",
+      "matchStatus": "upcoming",
+      "dataSource": "live",
+      "nbaStats": {
+        "home": {
+          "offRating": 108.3,
+          "defRating": 117.5,
+          "pace": 99.3,
+          "form": [
+            "W",
+            "L",
+            "W",
+            "L",
+            "W"
+          ],
+          "restDays": 1,
+          "injuriesImpact": 0.03
+        },
+        "away": {
+          "offRating": 119.9,
+          "defRating": 111.1,
+          "pace": 99.3,
+          "form": [
+            "W",
+            "L",
+            "W",
+            "L",
+            "W"
+          ],
+          "restDays": 1,
+          "injuriesImpact": 0.03
+        }
+      },
+      "markets": [
+        {
+          "id": "espn-nba-401910232-ml1",
+          "category": "main",
+          "market": "Moneyline",
+          "selection": "New Orleans Pelicans",
+          "odds": 5.24,
+          "bookmaker": "DraftKings",
+          "vigGroup": "ml"
+        },
+        {
+          "id": "espn-nba-401910232-ml2",
+          "category": "main",
+          "market": "Moneyline",
+          "selection": "Los Angeles Lakers",
+          "odds": 1.18,
+          "bookmaker": "DraftKings",
+          "vigGroup": "ml"
+        },
+        {
+          "id": "espn-nba-401910232-ou",
+          "category": "goals",
+          "market": "Total Puntos",
+          "selection": "Más de 225.5",
+          "odds": 1.93,
+          "bookmaker": "DraftKings"
+        },
+        {
+          "id": "espn-nba-401910232-spr",
+          "category": "handicap",
+          "market": "Hándicap (Spread)",
+          "selection": "New Orleans Pelicans +10.5",
+          "odds": 1.94,
+          "bookmaker": "DraftKings"
+        }
+      ],
+      "playerProps": [
+        {
+          "id": "espn-nba-401910232-home-pointsPerGame",
+          "name": "Jeremiah Fears",
+          "team": "home",
+          "teamName": "New Orleans Pelicans",
+          "position": "G",
+          "statLabel": "Puntos (13.5+)",
+          "streakText": "Promedio real temporada: 14.9 PUN/juego",
+          "line": 13.5,
+          "average": 14.9,
+          "stdDev": 5.8,
+          "hitRateLast10": 0.7360000000000001,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        },
+        {
+          "id": "espn-nba-401910232-home-reboundsPerGame",
+          "name": "Yves Missi",
+          "team": "home",
+          "teamName": "New Orleans Pelicans",
+          "position": "C",
+          "statLabel": "Rebotes (6.5+)",
+          "streakText": "Promedio real temporada: 7.1 REB/juego",
+          "line": 6.5,
+          "average": 7.1,
+          "stdDev": 2.7,
+          "hitRateLast10": 0.624,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        },
+        {
+          "id": "espn-nba-401910232-home-assistsPerGame",
+          "name": "Jeremiah Fears",
+          "team": "home",
+          "teamName": "New Orleans Pelicans",
+          "position": "G",
+          "statLabel": "Asistencias (4.5+)",
+          "streakText": "Promedio real temporada: 5.2 ASI/juego",
+          "line": 4.5,
+          "average": 5.2,
+          "stdDev": 2.3,
+          "hitRateLast10": 0.6380000000000001,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        },
+        {
+          "id": "espn-nba-401910232-away-pointsPerGame",
+          "name": "Luka Doncic",
+          "team": "away",
+          "teamName": "Los Angeles Lakers",
+          "position": "G",
+          "statLabel": "Puntos (35.5+)",
+          "streakText": "Promedio real temporada: 36.2 PUN/juego",
+          "line": 35.5,
+          "average": 36.2,
+          "stdDev": 5.8,
+          "hitRateLast10": 0.6380000000000005,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        },
+        {
+          "id": "espn-nba-401910232-away-reboundsPerGame",
+          "name": "Walker Kessler",
+          "team": "away",
+          "teamName": "Los Angeles Lakers",
+          "position": "C",
+          "statLabel": "Rebotes (10.5+)",
+          "streakText": "Promedio real temporada: 11.4 REB/juego",
+          "line": 10.5,
+          "average": 11.4,
+          "stdDev": 2.7,
+          "hitRateLast10": 0.6660000000000001,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        },
+        {
+          "id": "espn-nba-401910232-away-assistsPerGame",
+          "name": "Luka Doncic",
+          "team": "away",
+          "teamName": "Los Angeles Lakers",
+          "position": "G",
+          "statLabel": "Asistencias (6.5+)",
+          "streakText": "Promedio real temporada: 7.9 ASI/juego",
+          "line": 6.5,
+          "average": 7.9,
+          "stdDev": 2.3,
+          "hitRateLast10": 0.7360000000000001,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        }
+      ],
+      "expertNotes": [
+        {
+          "source": "ESPN / DraftKings",
+          "tag": "Consenso",
+          "lean": "Línea real: LAL -10.5",
+          "summary": "Récord real — New Orleans Pelicans: 8-27 · Los Angeles Lakers: 25-8."
+        }
+      ],
+      "keyFactors": [
+        "Récord real: 8-27 vs 25-8",
+        "Total DraftKings: 225.5 pts"
+      ]
+    },
+    {
+      "id": "espn-nba-401910233",
+      "sport": "nba",
+      "leagueId": "nba",
+      "leagueName": "NBA",
+      "country": "EE. UU.",
+      "homeTeam": "Oklahoma City Thunder",
+      "awayTeam": "Miami Heat",
+      "kickoffIso": "2027-01-01T01:00Z",
+      "venue": "Paycom Center",
+      "matchStatus": "upcoming",
+      "dataSource": "live",
+      "nbaStats": {
+        "home": {
+          "offRating": 115.8,
+          "defRating": 113.3,
+          "pace": 99.8,
+          "form": [
+            "W",
+            "L",
+            "W",
+            "L",
+            "W"
+          ],
+          "restDays": 1,
+          "injuriesImpact": 0.03
+        },
+        "away": {
+          "offRating": 115.2,
+          "defRating": 112.9,
+          "pace": 99.8,
+          "form": [
+            "W",
+            "L",
+            "W",
+            "L",
+            "W"
+          ],
+          "restDays": 1,
+          "injuriesImpact": 0.03
+        }
+      },
+      "markets": [
+        {
+          "id": "espn-nba-401910233-ml1",
+          "category": "main",
+          "market": "Moneyline",
+          "selection": "Oklahoma City Thunder",
+          "odds": 1.77,
+          "bookmaker": "DraftKings",
+          "vigGroup": "ml"
+        },
+        {
+          "id": "espn-nba-401910233-ml2",
+          "category": "main",
+          "market": "Moneyline",
+          "selection": "Miami Heat",
+          "odds": 2.1,
+          "bookmaker": "DraftKings",
+          "vigGroup": "ml"
+        },
+        {
+          "id": "espn-nba-401910233-ou",
+          "category": "goals",
+          "market": "Total Puntos",
+          "selection": "Más de 226.5",
+          "odds": 1.93,
+          "bookmaker": "DraftKings"
+        },
+        {
+          "id": "espn-nba-401910233-spr",
+          "category": "handicap",
+          "market": "Hándicap (Spread)",
+          "selection": "Oklahoma City Thunder -2.5",
+          "odds": 1.94,
+          "bookmaker": "DraftKings"
+        }
+      ],
+      "playerProps": [
+        {
+          "id": "espn-nba-401910233-home-pointsPerGame",
+          "name": "Shai Gilgeous-Alexander",
+          "team": "home",
+          "teamName": "Oklahoma City Thunder",
+          "position": "G",
+          "statLabel": "Puntos (30.5+)",
+          "streakText": "Promedio real temporada: 31.0 PUN/juego",
+          "line": 30.5,
+          "average": 31,
+          "stdDev": 5.8,
+          "hitRateLast10": 0.6100000000000001,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        },
+        {
+          "id": "espn-nba-401910233-home-reboundsPerGame",
+          "name": "Isaiah Hartenstein",
+          "team": "home",
+          "teamName": "Oklahoma City Thunder",
+          "position": "C",
+          "statLabel": "Rebotes (9.5+)",
+          "streakText": "Promedio real temporada: 10.9 REB/juego",
+          "line": 9.5,
+          "average": 10.9,
+          "stdDev": 2.7,
+          "hitRateLast10": 0.7360000000000001,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        },
+        {
+          "id": "espn-nba-401910233-home-assistsPerGame",
+          "name": "Shai Gilgeous-Alexander",
+          "team": "home",
+          "teamName": "Oklahoma City Thunder",
+          "position": "G",
+          "statLabel": "Asistencias (4.5+)",
+          "streakText": "Promedio real temporada: 5.3 ASI/juego",
+          "line": 4.5,
+          "average": 5.3,
+          "stdDev": 2.3,
+          "hitRateLast10": 0.652,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        },
+        {
+          "id": "espn-nba-401910233-away-pointsPerGame",
+          "name": "Giannis Antetokounmpo",
+          "team": "away",
+          "teamName": "Miami Heat",
+          "position": "F",
+          "statLabel": "Puntos (25.5+)",
+          "streakText": "Promedio real temporada: 26.7 PUN/juego",
+          "line": 25.5,
+          "average": 26.7,
+          "stdDev": 5.8,
+          "hitRateLast10": 0.708,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        },
+        {
+          "id": "espn-nba-401910233-away-reboundsPerGame",
+          "name": "Giannis Antetokounmpo",
+          "team": "away",
+          "teamName": "Miami Heat",
+          "position": "F",
+          "statLabel": "Rebotes (11.5+)",
+          "streakText": "Promedio real temporada: 12.2 REB/juego",
+          "line": 11.5,
+          "average": 12.2,
+          "stdDev": 2.7,
+          "hitRateLast10": 0.6379999999999999,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        },
+        {
+          "id": "espn-nba-401910233-away-assistsPerGame",
+          "name": "Davion Mitchell",
+          "team": "away",
+          "teamName": "Miami Heat",
+          "position": "G",
+          "statLabel": "Asistencias (7.5+)",
+          "streakText": "Promedio real temporada: 8.6 ASI/juego",
+          "line": 7.5,
+          "average": 8.6,
+          "stdDev": 2.3,
+          "hitRateLast10": 0.694,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        }
+      ],
+      "expertNotes": [
+        {
+          "source": "ESPN / DraftKings",
+          "tag": "Consenso",
+          "lean": "Línea real: OKC -2.5",
+          "summary": "Récord real — Oklahoma City Thunder: 19-14 · Miami Heat: 20-13."
+        }
+      ],
+      "keyFactors": [
+        "Récord real: 19-14 vs 20-13",
+        "Total DraftKings: 226.5 pts"
+      ]
+    },
+    {
+      "id": "espn-nba-401910234",
+      "sport": "nba",
+      "leagueId": "nba",
+      "leagueName": "NBA",
+      "country": "EE. UU.",
+      "homeTeam": "Phoenix Suns",
+      "awayTeam": "New York Knicks",
+      "kickoffIso": "2027-01-01T02:00Z",
+      "venue": "Mortgage Matchup Center",
+      "matchStatus": "upcoming",
+      "dataSource": "live",
+      "nbaStats": {
+        "home": {
+          "offRating": 114.7,
+          "defRating": 114,
+          "pace": 95,
+          "form": [
+            "W",
+            "L",
+            "W",
+            "L",
+            "W"
+          ],
+          "restDays": 1,
+          "injuriesImpact": 0.03
+        },
+        "away": {
+          "offRating": 114.1,
+          "defRating": 114,
+          "pace": 95,
+          "form": [
+            "W",
+            "L",
+            "W",
+            "L",
+            "W"
+          ],
+          "restDays": 1,
+          "injuriesImpact": 0.03
+        }
+      },
+      "markets": [
+        {
+          "id": "espn-nba-401910234-ml1",
+          "category": "main",
+          "market": "Moneyline",
+          "selection": "Phoenix Suns",
+          "odds": 1.82,
+          "bookmaker": "DraftKings",
+          "vigGroup": "ml"
+        },
+        {
+          "id": "espn-nba-401910234-ml2",
+          "category": "main",
+          "market": "Moneyline",
+          "selection": "New York Knicks",
+          "odds": 2.03,
+          "bookmaker": "DraftKings",
+          "vigGroup": "ml"
+        },
+        {
+          "id": "espn-nba-401910234-ou",
+          "category": "goals",
+          "market": "Total Puntos",
+          "selection": "Más de 212.5",
+          "odds": 1.93,
+          "bookmaker": "DraftKings"
+        },
+        {
+          "id": "espn-nba-401910234-spr",
+          "category": "handicap",
+          "market": "Hándicap (Spread)",
+          "selection": "Phoenix Suns -1.5",
+          "odds": 1.95,
+          "bookmaker": "DraftKings"
+        }
+      ],
+      "playerProps": [
+        {
+          "id": "espn-nba-401910234-home-pointsPerGame",
+          "name": "Devin Booker",
+          "team": "home",
+          "teamName": "Phoenix Suns",
+          "position": "G",
+          "statLabel": "Puntos (26.5+)",
+          "streakText": "Promedio real temporada: 27.1 PUN/juego",
+          "line": 26.5,
+          "average": 27.1,
+          "stdDev": 5.8,
+          "hitRateLast10": 0.6240000000000002,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        },
+        {
+          "id": "espn-nba-401910234-home-reboundsPerGame",
+          "name": "Khaman Maluach",
+          "team": "home",
+          "teamName": "Phoenix Suns",
+          "position": "C",
+          "statLabel": "Rebotes (5.5+)",
+          "streakText": "Promedio real temporada: 6.6 REB/juego",
+          "line": 5.5,
+          "average": 6.6,
+          "stdDev": 2.7,
+          "hitRateLast10": 0.694,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        },
+        {
+          "id": "espn-nba-401910234-home-assistsPerGame",
+          "name": "Devin Booker",
+          "team": "home",
+          "teamName": "Phoenix Suns",
+          "position": "G",
+          "statLabel": "Asistencias (3.5+)",
+          "streakText": "Promedio real temporada: 4.9 ASI/juego",
+          "line": 3.5,
+          "average": 4.9,
+          "stdDev": 2.3,
+          "hitRateLast10": 0.7360000000000001,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        },
+        {
+          "id": "espn-nba-401910234-away-pointsPerGame",
+          "name": "Jalen Brunson",
+          "team": "away",
+          "teamName": "New York Knicks",
+          "position": "G",
+          "statLabel": "Puntos (24.5+)",
+          "streakText": "Promedio real temporada: 25.7 PUN/juego",
+          "line": 24.5,
+          "average": 25.7,
+          "stdDev": 5.8,
+          "hitRateLast10": 0.708,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        },
+        {
+          "id": "espn-nba-401910234-away-reboundsPerGame",
+          "name": "Karl-Anthony Towns",
+          "team": "away",
+          "teamName": "New York Knicks",
+          "position": "C",
+          "statLabel": "Rebotes (12.5+)",
+          "streakText": "Promedio real temporada: 13.4 REB/juego",
+          "line": 12.5,
+          "average": 13.4,
+          "stdDev": 2.7,
+          "hitRateLast10": 0.6660000000000001,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        },
+        {
+          "id": "espn-nba-401910234-away-assistsPerGame",
+          "name": "Jalen Brunson",
+          "team": "away",
+          "teamName": "New York Knicks",
+          "position": "G",
+          "statLabel": "Asistencias (5.5+)",
+          "streakText": "Promedio real temporada: 6.1 ASI/juego",
+          "line": 5.5,
+          "average": 6.1,
+          "stdDev": 2.3,
+          "hitRateLast10": 0.624,
+          "oddsOver": 1.88,
+          "bookmaker": "DraftKings",
+          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
+        }
+      ],
+      "expertNotes": [
+        {
+          "source": "ESPN / DraftKings",
+          "tag": "Consenso",
+          "lean": "Línea real: PHX -1.5",
+          "summary": "Récord real — Phoenix Suns: 17-16 · New York Knicks: 17-16."
+        }
+      ],
+      "keyFactors": [
+        "Récord real: 17-16 vs 17-16",
+        "Total DraftKings: 212.5 pts"
+      ]
+    },
+    {
+      "id": "espn-premier-league-401879182",
+      "sport": "football",
+      "leagueId": "premier-league",
+      "leagueName": "Premier League",
+      "country": "Inglaterra",
+      "homeTeam": "Leeds United",
+      "awayTeam": "Everton",
+      "kickoffIso": "2027-01-01T20:00Z",
+      "venue": "Elland Road",
+      "matchStatus": "upcoming",
+      "dataSource": "live",
+      "footballStats": {
+        "home": {
+          "attackXg": 1.8,
+          "defenseXga": 1.07,
+          "cornersFor": 6,
+          "cornersAgainst": 4.2,
+          "form": [
+            "W",
+            "L",
+            "W",
+            "D",
+            "W"
+          ],
+          "elo": 1822,
+          "injuriesImpact": 0.04
+        },
+        "away": {
+          "attackXg": 1.44,
+          "defenseXga": 1.3,
+          "cornersFor": 5.2,
+          "cornersAgainst": 4.6,
+          "form": [
+            "D",
+            "L",
+            "L",
+            "W",
+            "L"
+          ],
+          "elo": 1749,
+          "injuriesImpact": 0.04
+        }
+      },
+      "markets": [
+        {
+          "id": "espn-premier-league-401879182-1",
+          "category": "main",
+          "market": "1X2",
+          "selection": "Leeds United",
+          "odds": 1.83,
+          "bookmaker": "DraftKings",
+          "vigGroup": "1x2"
+        },
+        {
+          "id": "espn-premier-league-401879182-x",
+          "category": "main",
+          "market": "1X2",
+          "selection": "Empate",
+          "odds": 3.55,
+          "bookmaker": "DraftKings",
+          "vigGroup": "1x2"
+        },
+        {
+          "id": "espn-premier-league-401879182-2",
+          "category": "main",
+          "market": "1X2",
+          "selection": "Everton",
+          "odds": 4.6,
+          "bookmaker": "DraftKings",
+          "vigGroup": "1x2"
+        },
+        {
+          "id": "espn-premier-league-401879182-ou",
+          "category": "goals",
+          "market": "Total Goles",
+          "selection": "Más de 2.5",
+          "odds": 2.05,
+          "bookmaker": "DraftKings"
+        }
+      ],
+      "playerProps": [],
+      "expertNotes": [
+        {
+          "source": "ESPN / DraftKings",
+          "tag": "Consenso",
+          "lean": "Línea real: LEE -120",
+          "summary": "Récord real — Leeds United: 8-6-4 (WLWDW) · Everton: 4-7-7 (DLLWL)."
+        }
+      ],
+      "keyFactors": [
+        "Forma real: WLWDW vs DLLWL",
+        "Récord real: 8-6-4 vs 4-7-7"
       ]
     },
     {
@@ -551,7 +1340,7 @@
           "category": "main",
           "market": "1X2",
           "selection": "Cagliari",
-          "odds": 2.65,
+          "odds": 2.6,
           "bookmaker": "DraftKings",
           "vigGroup": "1x2"
         },
@@ -569,7 +1358,7 @@
           "category": "main",
           "market": "1X2",
           "selection": "Genoa",
-          "odds": 2.75,
+          "odds": 2.85,
           "bookmaker": "DraftKings",
           "vigGroup": "1x2"
         },
@@ -587,7 +1376,7 @@
         {
           "source": "ESPN / DraftKings",
           "tag": "Consenso",
-          "lean": "Línea real: CAG +165",
+          "lean": "Línea real: CAG +160",
           "summary": "Récord real — Cagliari: 5-2-9 (LDLLL) · Genoa: 5-2-9 (LLDLL)."
         }
       ],
@@ -741,7 +1530,7 @@
           "category": "main",
           "market": "1X2",
           "selection": "Fiorentina",
-          "odds": 3.25,
+          "odds": 3.45,
           "bookmaker": "DraftKings",
           "vigGroup": "1x2"
         },
@@ -750,7 +1539,7 @@
           "category": "main",
           "market": "1X2",
           "selection": "Empate",
-          "odds": 3.7,
+          "odds": 3.75,
           "bookmaker": "DraftKings",
           "vigGroup": "1x2"
         },
@@ -759,7 +1548,7 @@
           "category": "main",
           "market": "1X2",
           "selection": "Lazio",
-          "odds": 2,
+          "odds": 1.91,
           "bookmaker": "DraftKings",
           "vigGroup": "1x2"
         },
@@ -777,7 +1566,7 @@
         {
           "source": "ESPN / DraftKings",
           "tag": "Consenso",
-          "lean": "Línea real: LAZ +100",
+          "lean": "Línea real: LAZ -110",
           "summary": "Récord real — Fiorentina: 3-3-10 (LWLWL) · Lazio: 13-3-0 (WWWDW)."
         }
       ],
@@ -931,7 +1720,7 @@
           "category": "main",
           "market": "1X2",
           "selection": "Levante",
-          "odds": 2.6,
+          "odds": 2.65,
           "bookmaker": "DraftKings",
           "vigGroup": "1x2"
         },
@@ -940,7 +1729,7 @@
           "category": "main",
           "market": "1X2",
           "selection": "Empate",
-          "odds": 3.35,
+          "odds": 3.3,
           "bookmaker": "DraftKings",
           "vigGroup": "1x2"
         },
@@ -949,7 +1738,7 @@
           "category": "main",
           "market": "1X2",
           "selection": "Valencia",
-          "odds": 2.75,
+          "odds": 2.7,
           "bookmaker": "DraftKings",
           "vigGroup": "1x2"
         },
@@ -958,7 +1747,7 @@
           "category": "goals",
           "market": "Total Goles",
           "selection": "Más de 2.5",
-          "odds": 1.95,
+          "odds": 2,
           "bookmaker": "DraftKings"
         }
       ],
@@ -967,7 +1756,7 @@
         {
           "source": "ESPN / DraftKings",
           "tag": "Consenso",
-          "lean": "Línea real: LEV +160",
+          "lean": "Línea real: LEV +165",
           "summary": "Récord real — Levante: 2-7-8 (DDLLL) · Valencia: 4-5-8 (DWDWW)."
         }
       ],
@@ -1026,7 +1815,7 @@
           "category": "main",
           "market": "1X2",
           "selection": "Brest",
-          "odds": 2.65,
+          "odds": 2.75,
           "bookmaker": "DraftKings",
           "vigGroup": "1x2"
         },
@@ -1035,7 +1824,7 @@
           "category": "main",
           "market": "1X2",
           "selection": "Empate",
-          "odds": 3.7,
+          "odds": 3.6,
           "bookmaker": "DraftKings",
           "vigGroup": "1x2"
         },
@@ -1044,7 +1833,7 @@
           "category": "main",
           "market": "1X2",
           "selection": "Marseille",
-          "odds": 2.55,
+          "odds": 2.45,
           "bookmaker": "DraftKings",
           "vigGroup": "1x2"
         },
@@ -1062,7 +1851,7 @@
         {
           "source": "ESPN / DraftKings",
           "tag": "Consenso",
-          "lean": "Línea real: OLM +155",
+          "lean": "Línea real: OLM +145",
           "summary": "Récord real — Brest: 6-3-5 (WLLWW) · Marseille: 9-0-5 (WWDWW)."
         }
       ],
@@ -1311,7 +2100,7 @@
           "category": "main",
           "market": "1X2",
           "selection": "Monza",
-          "odds": 4.5,
+          "odds": 4.4,
           "bookmaker": "DraftKings",
           "vigGroup": "1x2"
         },
@@ -1320,7 +2109,7 @@
           "category": "main",
           "market": "1X2",
           "selection": "Empate",
-          "odds": 3.75,
+          "odds": 3.65,
           "bookmaker": "DraftKings",
           "vigGroup": "1x2"
         },
@@ -1329,7 +2118,7 @@
           "category": "main",
           "market": "1X2",
           "selection": "AC Milan",
-          "odds": 1.69,
+          "odds": 1.74,
           "bookmaker": "DraftKings",
           "vigGroup": "1x2"
         },
@@ -1338,7 +2127,7 @@
           "category": "goals",
           "market": "Total Goles",
           "selection": "Más de 2.5",
-          "odds": 1.74,
+          "odds": 1.77,
           "bookmaker": "DraftKings"
         }
       ],
@@ -1347,7 +2136,7 @@
         {
           "source": "ESPN / DraftKings",
           "tag": "Consenso",
-          "lean": "Línea real: MIL -145",
+          "lean": "Línea real: MIL -135",
           "summary": "Récord real — Monza: 6-1-9 (WWWLW) · AC Milan: 10-5-1 (DDWWW)."
         }
       ],
@@ -1510,7 +2299,7 @@
           "category": "main",
           "market": "1X2",
           "selection": "Empate",
-          "odds": 3.85,
+          "odds": 3.8,
           "bookmaker": "DraftKings",
           "vigGroup": "1x2"
         },
@@ -1691,7 +2480,7 @@
           "category": "main",
           "market": "1X2",
           "selection": "Toulouse",
-          "odds": 1.51,
+          "odds": 1.5,
           "bookmaker": "DraftKings",
           "vigGroup": "1x2"
         },
@@ -1718,7 +2507,7 @@
           "category": "goals",
           "market": "Total Goles",
           "selection": "Más de 2.5",
-          "odds": 1.61,
+          "odds": 1.63,
           "bookmaker": "DraftKings"
         }
       ],
@@ -1727,7 +2516,7 @@
         {
           "source": "ESPN / DraftKings",
           "tag": "Consenso",
-          "lean": "Línea real: TOU -195",
+          "lean": "Línea real: TOU -200",
           "summary": "Récord real — Toulouse: 4-6-4 (LDLWD) · Angers: 3-2-9 (LWLLL)."
         }
       ],
@@ -1786,7 +2575,7 @@
           "category": "main",
           "market": "1X2",
           "selection": "Troyes",
-          "odds": 3.55,
+          "odds": 3.45,
           "bookmaker": "DraftKings",
           "vigGroup": "1x2"
         },
@@ -1795,7 +2584,7 @@
           "category": "main",
           "market": "1X2",
           "selection": "Empate",
-          "odds": 3.85,
+          "odds": 3.9,
           "bookmaker": "DraftKings",
           "vigGroup": "1x2"
         },
@@ -1829,6 +2618,101 @@
       "keyFactors": [
         "Forma real: WWLLW vs WWWWL",
         "Récord real: 4-2-8 vs 7-2-5"
+      ]
+    },
+    {
+      "id": "espn-primeira-liga-401885340",
+      "sport": "football",
+      "leagueId": "primeira-liga",
+      "leagueName": "Primeira Liga",
+      "country": "Portugal",
+      "homeTeam": "Sporting CP",
+      "awayTeam": "Santa Clara",
+      "kickoffIso": "2027-01-02T20:30Z",
+      "venue": "Estádio José Alvalade",
+      "matchStatus": "upcoming",
+      "dataSource": "live",
+      "footballStats": {
+        "home": {
+          "attackXg": 1.94,
+          "defenseXga": 0.96,
+          "cornersFor": 6.3,
+          "cornersAgainst": 4,
+          "form": [
+            "L",
+            "W",
+            "W",
+            "W",
+            "D"
+          ],
+          "elo": 1869,
+          "injuriesImpact": 0.04
+        },
+        "away": {
+          "attackXg": 1.72,
+          "defenseXga": 1.08,
+          "cornersFor": 5.7,
+          "cornersAgainst": 4.4,
+          "form": [
+            "W",
+            "D",
+            "L",
+            "D",
+            "W"
+          ],
+          "elo": 1839,
+          "injuriesImpact": 0.04
+        }
+      },
+      "markets": [
+        {
+          "id": "espn-primeira-liga-401885340-1",
+          "category": "main",
+          "market": "1X2",
+          "selection": "Sporting CP",
+          "odds": 1.32,
+          "bookmaker": "DraftKings",
+          "vigGroup": "1x2"
+        },
+        {
+          "id": "espn-primeira-liga-401885340-x",
+          "category": "main",
+          "market": "1X2",
+          "selection": "Empate",
+          "odds": 5.25,
+          "bookmaker": "DraftKings",
+          "vigGroup": "1x2"
+        },
+        {
+          "id": "espn-primeira-liga-401885340-2",
+          "category": "main",
+          "market": "1X2",
+          "selection": "Santa Clara",
+          "odds": 8.5,
+          "bookmaker": "DraftKings",
+          "vigGroup": "1x2"
+        },
+        {
+          "id": "espn-primeira-liga-401885340-ou",
+          "category": "goals",
+          "market": "Total Goles",
+          "selection": "Más de 2.5",
+          "odds": 1.63,
+          "bookmaker": "DraftKings"
+        }
+      ],
+      "playerProps": [],
+      "expertNotes": [
+        {
+          "source": "ESPN / DraftKings",
+          "tag": "Consenso",
+          "lean": "Línea real: SCP -310",
+          "summary": "Récord real — Sporting CP: 10-3-3 (LWWWD) · Santa Clara: 8-5-3 (WDLDW)."
+        }
+      ],
+      "keyFactors": [
+        "Forma real: LWWWD vs WDLDW",
+        "Récord real: 10-3-3 vs 8-5-3"
       ]
     },
     {
@@ -1890,7 +2774,7 @@
           "category": "main",
           "market": "1X2",
           "selection": "Empate",
-          "odds": 4,
+          "odds": 4.1,
           "bookmaker": "DraftKings",
           "vigGroup": "1x2"
         },
@@ -1899,7 +2783,7 @@
           "category": "main",
           "market": "1X2",
           "selection": "Mainz",
-          "odds": 4.1,
+          "odds": 4.2,
           "bookmaker": "DraftKings",
           "vigGroup": "1x2"
         },
@@ -1908,7 +2792,7 @@
           "category": "goals",
           "market": "Total Goles",
           "selection": "Más de 3.5",
-          "odds": 2.2,
+          "odds": 2.25,
           "bookmaker": "DraftKings"
         }
       ],
@@ -1924,6 +2808,686 @@
       "keyFactors": [
         "Forma real: LWWWL vs DLWWL",
         "Récord real: 9-3-2 vs 5-2-7"
+      ]
+    },
+    {
+      "id": "espn-liga-betplay-401949706",
+      "sport": "football",
+      "leagueId": "liga-betplay",
+      "leagueName": "Liga BetPlay",
+      "country": "Colombia",
+      "homeTeam": "Águilas Doradas",
+      "awayTeam": "Deportes Tolima",
+      "kickoffIso": "2027-01-23T20:00Z",
+      "venue": "Liga BetPlay",
+      "matchStatus": "upcoming",
+      "dataSource": "live",
+      "footballStats": {
+        "home": {
+          "attackXg": 1.67,
+          "defenseXga": 1.17,
+          "cornersFor": 5.8,
+          "cornersAgainst": 4.3,
+          "form": [
+            "L",
+            "L",
+            "W",
+            "W",
+            "L"
+          ],
+          "elo": 1782,
+          "injuriesImpact": 0.04
+        },
+        "away": {
+          "attackXg": 1.55,
+          "defenseXga": 1.22,
+          "cornersFor": 5.4,
+          "cornersAgainst": 4.5,
+          "form": [
+            "D",
+            "W",
+            "W",
+            "L",
+            "L"
+          ],
+          "elo": 1782,
+          "injuriesImpact": 0.04
+        }
+      },
+      "markets": [
+        {
+          "id": "espn-liga-betplay-401949706-ou",
+          "category": "goals",
+          "market": "Total Goles",
+          "selection": "Más de 2.5",
+          "odds": 1.9,
+          "bookmaker": "DraftKings"
+        }
+      ],
+      "playerProps": [],
+      "expertNotes": [
+        {
+          "source": "ESPN / DraftKings",
+          "tag": "Consenso",
+          "lean": "Programado",
+          "summary": "Récord real — Águilas Doradas: 0-0-0 (LLWWL) · Deportes Tolima: 0-0-0 (DWWLL)."
+        }
+      ],
+      "keyFactors": [
+        "Forma real: LLWWL vs DWWLL",
+        "Récord real: 0-0-0 vs 0-0-0"
+      ]
+    },
+    {
+      "id": "espn-liga-betplay-401949707",
+      "sport": "football",
+      "leagueId": "liga-betplay",
+      "leagueName": "Liga BetPlay",
+      "country": "Colombia",
+      "homeTeam": "Alianza FC",
+      "awayTeam": "Independiente Medellín",
+      "kickoffIso": "2027-01-23T20:00Z",
+      "venue": "Liga BetPlay",
+      "matchStatus": "upcoming",
+      "dataSource": "live",
+      "footballStats": {
+        "home": {
+          "attackXg": 1.67,
+          "defenseXga": 1.17,
+          "cornersFor": 5.8,
+          "cornersAgainst": 4.3,
+          "form": [
+            "L",
+            "L",
+            "L",
+            "L",
+            "W"
+          ],
+          "elo": 1782,
+          "injuriesImpact": 0.04
+        },
+        "away": {
+          "attackXg": 1.55,
+          "defenseXga": 1.22,
+          "cornersFor": 5.4,
+          "cornersAgainst": 4.5,
+          "form": [
+            "L",
+            "W",
+            "L",
+            "W",
+            "L"
+          ],
+          "elo": 1782,
+          "injuriesImpact": 0.04
+        }
+      },
+      "markets": [
+        {
+          "id": "espn-liga-betplay-401949707-ou",
+          "category": "goals",
+          "market": "Total Goles",
+          "selection": "Más de 2.5",
+          "odds": 1.9,
+          "bookmaker": "DraftKings"
+        }
+      ],
+      "playerProps": [],
+      "expertNotes": [
+        {
+          "source": "ESPN / DraftKings",
+          "tag": "Consenso",
+          "lean": "Programado",
+          "summary": "Récord real — Alianza FC: 0-0-0 (LLLLW) · Independiente Medellín: 0-0-0 (LWLWL)."
+        }
+      ],
+      "keyFactors": [
+        "Forma real: LLLLW vs LWLWL",
+        "Récord real: 0-0-0 vs 0-0-0"
+      ]
+    },
+    {
+      "id": "espn-liga-betplay-401949708",
+      "sport": "football",
+      "leagueId": "liga-betplay",
+      "leagueName": "Liga BetPlay",
+      "country": "Colombia",
+      "homeTeam": "América de Cali",
+      "awayTeam": "Deportivo Pereira",
+      "kickoffIso": "2027-01-23T20:00Z",
+      "venue": "Liga BetPlay",
+      "matchStatus": "upcoming",
+      "dataSource": "live",
+      "footballStats": {
+        "home": {
+          "attackXg": 1.67,
+          "defenseXga": 1.17,
+          "cornersFor": 5.8,
+          "cornersAgainst": 4.3,
+          "form": [
+            "L",
+            "W",
+            "L",
+            "D",
+            "L"
+          ],
+          "elo": 1782,
+          "injuriesImpact": 0.04
+        },
+        "away": {
+          "attackXg": 1.55,
+          "defenseXga": 1.22,
+          "cornersFor": 5.4,
+          "cornersAgainst": 4.5,
+          "form": [
+            "D",
+            "L",
+            "L",
+            "W",
+            "D"
+          ],
+          "elo": 1782,
+          "injuriesImpact": 0.04
+        }
+      },
+      "markets": [
+        {
+          "id": "espn-liga-betplay-401949708-ou",
+          "category": "goals",
+          "market": "Total Goles",
+          "selection": "Más de 2.5",
+          "odds": 1.9,
+          "bookmaker": "DraftKings"
+        }
+      ],
+      "playerProps": [],
+      "expertNotes": [
+        {
+          "source": "ESPN / DraftKings",
+          "tag": "Consenso",
+          "lean": "Programado",
+          "summary": "Récord real — América de Cali: 0-0-0 (LWLDL) · Deportivo Pereira: 0-0-0 (DLLWD)."
+        }
+      ],
+      "keyFactors": [
+        "Forma real: LWLDL vs DLLWD",
+        "Récord real: 0-0-0 vs 0-0-0"
+      ]
+    },
+    {
+      "id": "espn-liga-betplay-401949725",
+      "sport": "football",
+      "leagueId": "liga-betplay",
+      "leagueName": "Liga BetPlay",
+      "country": "Colombia",
+      "homeTeam": "Atlético Bucaramanga",
+      "awayTeam": "Real Cartagena",
+      "kickoffIso": "2027-01-23T20:00Z",
+      "venue": "Liga BetPlay",
+      "matchStatus": "upcoming",
+      "dataSource": "live",
+      "footballStats": {
+        "home": {
+          "attackXg": 1.67,
+          "defenseXga": 1.17,
+          "cornersFor": 5.8,
+          "cornersAgainst": 4.3,
+          "form": [
+            "L",
+            "W",
+            "W",
+            "W",
+            "W"
+          ],
+          "elo": 1782,
+          "injuriesImpact": 0.04
+        },
+        "away": {
+          "attackXg": 1.55,
+          "defenseXga": 1.22,
+          "cornersFor": 5.4,
+          "cornersAgainst": 4.5,
+          "form": [
+            "D",
+            "L",
+            "D",
+            "L",
+            "W"
+          ],
+          "elo": 1782,
+          "injuriesImpact": 0.04
+        }
+      },
+      "markets": [
+        {
+          "id": "espn-liga-betplay-401949725-ou",
+          "category": "goals",
+          "market": "Total Goles",
+          "selection": "Más de 2.5",
+          "odds": 1.9,
+          "bookmaker": "DraftKings"
+        }
+      ],
+      "playerProps": [],
+      "expertNotes": [
+        {
+          "source": "ESPN / DraftKings",
+          "tag": "Consenso",
+          "lean": "Programado",
+          "summary": "Récord real — Atlético Bucaramanga: 0-0-0 (LWWWW) · Real Cartagena: 0-0-0 (DLDLW)."
+        }
+      ],
+      "keyFactors": [
+        "Forma real: LWWWW vs DLDLW",
+        "Récord real: 0-0-0 vs 0-0-0"
+      ]
+    },
+    {
+      "id": "espn-liga-betplay-401949727",
+      "sport": "football",
+      "leagueId": "liga-betplay",
+      "leagueName": "Liga BetPlay",
+      "country": "Colombia",
+      "homeTeam": "Atlético Nacional",
+      "awayTeam": "Internacional de Bogotá",
+      "kickoffIso": "2027-01-23T20:00Z",
+      "venue": "Liga BetPlay",
+      "matchStatus": "upcoming",
+      "dataSource": "live",
+      "footballStats": {
+        "home": {
+          "attackXg": 1.67,
+          "defenseXga": 1.17,
+          "cornersFor": 5.8,
+          "cornersAgainst": 4.3,
+          "form": [
+            "D",
+            "L",
+            "D",
+            "D",
+            "W"
+          ],
+          "elo": 1782,
+          "injuriesImpact": 0.04
+        },
+        "away": {
+          "attackXg": 1.55,
+          "defenseXga": 1.22,
+          "cornersFor": 5.4,
+          "cornersAgainst": 4.5,
+          "form": [
+            "D",
+            "L",
+            "L",
+            "L",
+            "W"
+          ],
+          "elo": 1782,
+          "injuriesImpact": 0.04
+        }
+      },
+      "markets": [
+        {
+          "id": "espn-liga-betplay-401949727-ou",
+          "category": "goals",
+          "market": "Total Goles",
+          "selection": "Más de 2.5",
+          "odds": 1.9,
+          "bookmaker": "DraftKings"
+        }
+      ],
+      "playerProps": [],
+      "expertNotes": [
+        {
+          "source": "ESPN / DraftKings",
+          "tag": "Consenso",
+          "lean": "Programado",
+          "summary": "Récord real — Atlético Nacional: 0-0-0 (DLDDW) · Internacional de Bogotá: 0-0-0 (DLLLW)."
+        }
+      ],
+      "keyFactors": [
+        "Forma real: DLDDW vs DLLLW",
+        "Récord real: 0-0-0 vs 0-0-0"
+      ]
+    },
+    {
+      "id": "espn-liga-betplay-401949709",
+      "sport": "football",
+      "leagueId": "liga-betplay",
+      "leagueName": "Liga BetPlay",
+      "country": "Colombia",
+      "homeTeam": "Deportes Quindío",
+      "awayTeam": "Llaneros FC",
+      "kickoffIso": "2027-01-23T20:00Z",
+      "venue": "Liga BetPlay",
+      "matchStatus": "upcoming",
+      "dataSource": "live",
+      "footballStats": {
+        "home": {
+          "attackXg": 1.67,
+          "defenseXga": 1.17,
+          "cornersFor": 5.8,
+          "cornersAgainst": 4.3,
+          "form": [
+            "D",
+            "W",
+            "L",
+            "D",
+            "W"
+          ],
+          "elo": 1782,
+          "injuriesImpact": 0.04
+        },
+        "away": {
+          "attackXg": 1.55,
+          "defenseXga": 1.22,
+          "cornersFor": 5.4,
+          "cornersAgainst": 4.5,
+          "form": [
+            "D",
+            "W",
+            "W",
+            "L",
+            "L"
+          ],
+          "elo": 1782,
+          "injuriesImpact": 0.04
+        }
+      },
+      "markets": [
+        {
+          "id": "espn-liga-betplay-401949709-ou",
+          "category": "goals",
+          "market": "Total Goles",
+          "selection": "Más de 2.5",
+          "odds": 1.9,
+          "bookmaker": "DraftKings"
+        }
+      ],
+      "playerProps": [],
+      "expertNotes": [
+        {
+          "source": "ESPN / DraftKings",
+          "tag": "Consenso",
+          "lean": "Programado",
+          "summary": "Récord real — Deportes Quindío: 0-0-0 (DWLDW) · Llaneros FC: 0-0-0 (DWWLL)."
+        }
+      ],
+      "keyFactors": [
+        "Forma real: DWLDW vs DWWLL",
+        "Récord real: 0-0-0 vs 0-0-0"
+      ]
+    },
+    {
+      "id": "espn-liga-betplay-401949704",
+      "sport": "football",
+      "leagueId": "liga-betplay",
+      "leagueName": "Liga BetPlay",
+      "country": "Colombia",
+      "homeTeam": "Deportivo Pasto",
+      "awayTeam": "Cúcuta Deportivo",
+      "kickoffIso": "2027-01-23T20:00Z",
+      "venue": "Liga BetPlay",
+      "matchStatus": "upcoming",
+      "dataSource": "live",
+      "footballStats": {
+        "home": {
+          "attackXg": 1.67,
+          "defenseXga": 1.17,
+          "cornersFor": 5.8,
+          "cornersAgainst": 4.3,
+          "form": [
+            "L",
+            "L",
+            "W",
+            "L",
+            "W"
+          ],
+          "elo": 1782,
+          "injuriesImpact": 0.04
+        },
+        "away": {
+          "attackXg": 1.55,
+          "defenseXga": 1.22,
+          "cornersFor": 5.4,
+          "cornersAgainst": 4.5,
+          "form": [
+            "W",
+            "L",
+            "W",
+            "L",
+            "L"
+          ],
+          "elo": 1782,
+          "injuriesImpact": 0.04
+        }
+      },
+      "markets": [
+        {
+          "id": "espn-liga-betplay-401949704-ou",
+          "category": "goals",
+          "market": "Total Goles",
+          "selection": "Más de 2.5",
+          "odds": 1.9,
+          "bookmaker": "DraftKings"
+        }
+      ],
+      "playerProps": [],
+      "expertNotes": [
+        {
+          "source": "ESPN / DraftKings",
+          "tag": "Consenso",
+          "lean": "Programado",
+          "summary": "Récord real — Deportivo Pasto: 0-0-0 (LLWLW) · Cúcuta Deportivo: 0-0-0 (WLWLL)."
+        }
+      ],
+      "keyFactors": [
+        "Forma real: LLWLW vs WLWLL",
+        "Récord real: 0-0-0 vs 0-0-0"
+      ]
+    },
+    {
+      "id": "espn-liga-betplay-401949729",
+      "sport": "football",
+      "leagueId": "liga-betplay",
+      "leagueName": "Liga BetPlay",
+      "country": "Colombia",
+      "homeTeam": "Fortaleza CEIF",
+      "awayTeam": "Deportivo Cali",
+      "kickoffIso": "2027-01-23T20:00Z",
+      "venue": "Liga BetPlay",
+      "matchStatus": "upcoming",
+      "dataSource": "live",
+      "footballStats": {
+        "home": {
+          "attackXg": 1.67,
+          "defenseXga": 1.17,
+          "cornersFor": 5.8,
+          "cornersAgainst": 4.3,
+          "form": [
+            "D",
+            "L",
+            "L",
+            "L",
+            "D"
+          ],
+          "elo": 1782,
+          "injuriesImpact": 0.04
+        },
+        "away": {
+          "attackXg": 1.55,
+          "defenseXga": 1.22,
+          "cornersFor": 5.4,
+          "cornersAgainst": 4.5,
+          "form": [
+            "D",
+            "D",
+            "L",
+            "D",
+            "L"
+          ],
+          "elo": 1782,
+          "injuriesImpact": 0.04
+        }
+      },
+      "markets": [
+        {
+          "id": "espn-liga-betplay-401949729-ou",
+          "category": "goals",
+          "market": "Total Goles",
+          "selection": "Más de 2.5",
+          "odds": 1.9,
+          "bookmaker": "DraftKings"
+        }
+      ],
+      "playerProps": [],
+      "expertNotes": [
+        {
+          "source": "ESPN / DraftKings",
+          "tag": "Consenso",
+          "lean": "Programado",
+          "summary": "Récord real — Fortaleza CEIF: 0-0-0 (DLLLD) · Deportivo Cali: 0-0-0 (DDLDL)."
+        }
+      ],
+      "keyFactors": [
+        "Forma real: DLLLD vs DDLDL",
+        "Récord real: 0-0-0 vs 0-0-0"
+      ]
+    },
+    {
+      "id": "espn-liga-betplay-401949728",
+      "sport": "football",
+      "leagueId": "liga-betplay",
+      "leagueName": "Liga BetPlay",
+      "country": "Colombia",
+      "homeTeam": "Independiente Santa Fe",
+      "awayTeam": "Atlético Junior",
+      "kickoffIso": "2027-01-23T20:00Z",
+      "venue": "Liga BetPlay",
+      "matchStatus": "upcoming",
+      "dataSource": "live",
+      "footballStats": {
+        "home": {
+          "attackXg": 1.67,
+          "defenseXga": 1.17,
+          "cornersFor": 5.8,
+          "cornersAgainst": 4.3,
+          "form": [
+            "W",
+            "L",
+            "W",
+            "W",
+            "D"
+          ],
+          "elo": 1782,
+          "injuriesImpact": 0.04
+        },
+        "away": {
+          "attackXg": 1.55,
+          "defenseXga": 1.22,
+          "cornersFor": 5.4,
+          "cornersAgainst": 4.5,
+          "form": [
+            "W",
+            "W",
+            "L",
+            "D",
+            "W"
+          ],
+          "elo": 1782,
+          "injuriesImpact": 0.04
+        }
+      },
+      "markets": [
+        {
+          "id": "espn-liga-betplay-401949728-ou",
+          "category": "goals",
+          "market": "Total Goles",
+          "selection": "Más de 2.5",
+          "odds": 1.9,
+          "bookmaker": "DraftKings"
+        }
+      ],
+      "playerProps": [],
+      "expertNotes": [
+        {
+          "source": "ESPN / DraftKings",
+          "tag": "Consenso",
+          "lean": "Programado",
+          "summary": "Récord real — Independiente Santa Fe: 0-0-0 (WLWWD) · Atlético Junior: 0-0-0 (WWLDW)."
+        }
+      ],
+      "keyFactors": [
+        "Forma real: WLWWD vs WWLDW",
+        "Récord real: 0-0-0 vs 0-0-0"
+      ]
+    },
+    {
+      "id": "espn-liga-betplay-401949726",
+      "sport": "football",
+      "leagueId": "liga-betplay",
+      "leagueName": "Liga BetPlay",
+      "country": "Colombia",
+      "homeTeam": "Once Caldas",
+      "awayTeam": "Millonarios",
+      "kickoffIso": "2027-01-23T20:00Z",
+      "venue": "Liga BetPlay",
+      "matchStatus": "upcoming",
+      "dataSource": "live",
+      "footballStats": {
+        "home": {
+          "attackXg": 1.67,
+          "defenseXga": 1.17,
+          "cornersFor": 5.8,
+          "cornersAgainst": 4.3,
+          "form": [
+            "W",
+            "L",
+            "D",
+            "L",
+            "W"
+          ],
+          "elo": 1782,
+          "injuriesImpact": 0.04
+        },
+        "away": {
+          "attackXg": 1.55,
+          "defenseXga": 1.22,
+          "cornersFor": 5.4,
+          "cornersAgainst": 4.5,
+          "form": [
+            "D",
+            "L",
+            "W",
+            "D",
+            "W"
+          ],
+          "elo": 1782,
+          "injuriesImpact": 0.04
+        }
+      },
+      "markets": [
+        {
+          "id": "espn-liga-betplay-401949726-ou",
+          "category": "goals",
+          "market": "Total Goles",
+          "selection": "Más de 2.5",
+          "odds": 1.9,
+          "bookmaker": "DraftKings"
+        }
+      ],
+      "playerProps": [],
+      "expertNotes": [
+        {
+          "source": "ESPN / DraftKings",
+          "tag": "Consenso",
+          "lean": "Programado",
+          "summary": "Récord real — Once Caldas: 0-0-0 (WLDLW) · Millonarios: 0-0-0 (DLWDW)."
+        }
+      ],
+      "keyFactors": [
+        "Forma real: WLDLW vs DLWDW",
+        "Récord real: 0-0-0 vs 0-0-0"
       ]
     },
     {
