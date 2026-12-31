@@ -1,792 +1,7 @@
 {
-  "updatedAt": "2026-12-30T20:08:34.489Z",
-  "count": 39,
+  "updatedAt": "2026-12-31T02:21:35.426Z",
+  "count": 31,
   "matches": [
-    {
-      "id": "espn-premier-league-401878730",
-      "sport": "football",
-      "leagueId": "premier-league",
-      "leagueName": "Premier League",
-      "country": "Inglaterra",
-      "homeTeam": "Coventry City",
-      "awayTeam": "Brentford",
-      "kickoffIso": "2026-12-30T19:30Z",
-      "venue": "Coventry Building Society Arena",
-      "matchStatus": "live",
-      "liveScore": {
-        "home": 1,
-        "away": 1,
-        "clock": "38'"
-      },
-      "dataSource": "live",
-      "footballStats": {
-        "home": {
-          "attackXg": 1.51,
-          "defenseXga": 1.28,
-          "cornersFor": 5.5,
-          "cornersAgainst": 4.5,
-          "form": [
-            "L",
-            "D",
-            "L",
-            "L",
-            "W"
-          ],
-          "elo": 1733,
-          "injuriesImpact": 0.04
-        },
-        "away": {
-          "attackXg": 1.62,
-          "defenseXga": 1.16,
-          "cornersFor": 5.5,
-          "cornersAgainst": 4.5,
-          "form": [
-            "D",
-            "L",
-            "W",
-            "D",
-            "D"
-          ],
-          "elo": 1806,
-          "injuriesImpact": 0.04
-        }
-      },
-      "markets": [
-        {
-          "id": "espn-premier-league-401878730-1",
-          "category": "main",
-          "market": "1X2",
-          "selection": "Coventry City",
-          "odds": 4.2,
-          "bookmaker": "DraftKings",
-          "vigGroup": "1x2"
-        },
-        {
-          "id": "espn-premier-league-401878730-x",
-          "category": "main",
-          "market": "1X2",
-          "selection": "Empate",
-          "odds": 3.9,
-          "bookmaker": "DraftKings",
-          "vigGroup": "1x2"
-        },
-        {
-          "id": "espn-premier-league-401878730-2",
-          "category": "main",
-          "market": "1X2",
-          "selection": "Brentford",
-          "odds": 1.8,
-          "bookmaker": "DraftKings",
-          "vigGroup": "1x2"
-        },
-        {
-          "id": "espn-premier-league-401878730-ou",
-          "category": "goals",
-          "market": "Total Goles",
-          "selection": "Más de 2.5",
-          "odds": 1.65,
-          "bookmaker": "DraftKings"
-        }
-      ],
-      "playerProps": [],
-      "expertNotes": [
-        {
-          "source": "ESPN / DraftKings",
-          "tag": "Consenso",
-          "lean": "Línea real: BRE -125",
-          "summary": "Récord real — Coventry City: 5-1-11 (LDLLW) · Brentford: 6-8-3 (DLWDD)."
-        }
-      ],
-      "keyFactors": [
-        "Forma real: LDLLW vs DLWDD",
-        "Récord real: 5-1-11 vs 6-8-3"
-      ]
-    },
-    {
-      "id": "espn-premier-league-401879193",
-      "sport": "football",
-      "leagueId": "premier-league",
-      "leagueName": "Premier League",
-      "country": "Inglaterra",
-      "homeTeam": "Crystal Palace",
-      "awayTeam": "AFC Bournemouth",
-      "kickoffIso": "2026-12-30T19:30Z",
-      "venue": "Selhurst Park",
-      "matchStatus": "live",
-      "liveScore": {
-        "home": 0,
-        "away": 0,
-        "clock": "38'"
-      },
-      "dataSource": "live",
-      "footballStats": {
-        "home": {
-          "attackXg": 1.45,
-          "defenseXga": 1.33,
-          "cornersFor": 5.4,
-          "cornersAgainst": 4.5,
-          "form": [
-            "D",
-            "D",
-            "W",
-            "W",
-            "D"
-          ],
-          "elo": 1713,
-          "injuriesImpact": 0.04
-        },
-        "away": {
-          "attackXg": 1.55,
-          "defenseXga": 1.21,
-          "cornersFor": 5.4,
-          "cornersAgainst": 4.5,
-          "form": [
-            "L",
-            "D",
-            "L",
-            "L",
-            "L"
-          ],
-          "elo": 1784,
-          "injuriesImpact": 0.04
-        }
-      },
-      "markets": [
-        {
-          "id": "espn-premier-league-401879193-1",
-          "category": "main",
-          "market": "1X2",
-          "selection": "Crystal Palace",
-          "odds": 3.4,
-          "bookmaker": "DraftKings",
-          "vigGroup": "1x2"
-        },
-        {
-          "id": "espn-premier-league-401879193-x",
-          "category": "main",
-          "market": "1X2",
-          "selection": "Empate",
-          "odds": 3.55,
-          "bookmaker": "DraftKings",
-          "vigGroup": "1x2"
-        },
-        {
-          "id": "espn-premier-league-401879193-2",
-          "category": "main",
-          "market": "1X2",
-          "selection": "AFC Bournemouth",
-          "odds": 2.1,
-          "bookmaker": "DraftKings",
-          "vigGroup": "1x2"
-        },
-        {
-          "id": "espn-premier-league-401879193-ou",
-          "category": "goals",
-          "market": "Total Goles",
-          "selection": "Más de 2.5",
-          "odds": 1.8,
-          "bookmaker": "DraftKings"
-        }
-      ],
-      "playerProps": [],
-      "expertNotes": [
-        {
-          "source": "ESPN / DraftKings",
-          "tag": "Consenso",
-          "lean": "Línea real: BOU +110",
-          "summary": "Récord real — Crystal Palace: 3-4-10 (DDWWD) · AFC Bournemouth: 6-5-6 (LDLLL)."
-        }
-      ],
-      "keyFactors": [
-        "Forma real: DDWWD vs LDLLL",
-        "Récord real: 3-4-10 vs 6-5-6"
-      ]
-    },
-    {
-      "id": "espn-premier-league-401879191",
-      "sport": "football",
-      "leagueId": "premier-league",
-      "leagueName": "Premier League",
-      "country": "Inglaterra",
-      "homeTeam": "Fulham",
-      "awayTeam": "Arsenal",
-      "kickoffIso": "2026-12-30T19:30Z",
-      "venue": "Craven Cottage",
-      "matchStatus": "live",
-      "liveScore": {
-        "home": 1,
-        "away": 1,
-        "clock": "38'"
-      },
-      "dataSource": "live",
-      "footballStats": {
-        "home": {
-          "attackXg": 1.45,
-          "defenseXga": 1.33,
-          "cornersFor": 5.4,
-          "cornersAgainst": 4.5,
-          "form": [
-            "D",
-            "L",
-            "L",
-            "D",
-            "D"
-          ],
-          "elo": 1714,
-          "injuriesImpact": 0.04
-        },
-        "away": {
-          "attackXg": 1.88,
-          "defenseXga": 0.96,
-          "cornersFor": 6,
-          "cornersAgainst": 4.3,
-          "form": [
-            "D",
-            "W",
-            "W",
-            "L",
-            "D"
-          ],
-          "elo": 1890,
-          "injuriesImpact": 0.04
-        }
-      },
-      "markets": [
-        {
-          "id": "espn-premier-league-401879191-1",
-          "category": "main",
-          "market": "1X2",
-          "selection": "Fulham",
-          "odds": 6.5,
-          "bookmaker": "DraftKings",
-          "vigGroup": "1x2"
-        },
-        {
-          "id": "espn-premier-league-401879191-x",
-          "category": "main",
-          "market": "1X2",
-          "selection": "Empate",
-          "odds": 4.1,
-          "bookmaker": "DraftKings",
-          "vigGroup": "1x2"
-        },
-        {
-          "id": "espn-premier-league-401879191-2",
-          "category": "main",
-          "market": "1X2",
-          "selection": "Arsenal",
-          "odds": 1.54,
-          "bookmaker": "DraftKings",
-          "vigGroup": "1x2"
-        },
-        {
-          "id": "espn-premier-league-401879191-ou",
-          "category": "goals",
-          "market": "Total Goles",
-          "selection": "Más de 2.5",
-          "odds": 1.91,
-          "bookmaker": "DraftKings"
-        }
-      ],
-      "playerProps": [],
-      "expertNotes": [
-        {
-          "source": "ESPN / DraftKings",
-          "tag": "Consenso",
-          "lean": "Línea real: ARS -185",
-          "summary": "Récord real — Fulham: 2-7-8 (DLLDD) · Arsenal: 11-5-1 (DWWLD)."
-        }
-      ],
-      "keyFactors": [
-        "Forma real: DLLDD vs DWWLD",
-        "Récord real: 2-7-8 vs 11-5-1"
-      ]
-    },
-    {
-      "id": "espn-premier-league-401879188",
-      "sport": "football",
-      "leagueId": "premier-league",
-      "leagueName": "Premier League",
-      "country": "Inglaterra",
-      "homeTeam": "Manchester United",
-      "awayTeam": "Sunderland",
-      "kickoffIso": "2026-12-30T19:30Z",
-      "venue": "Old Trafford",
-      "matchStatus": "live",
-      "liveScore": {
-        "home": 1,
-        "away": 0,
-        "clock": "38'"
-      },
-      "dataSource": "live",
-      "footballStats": {
-        "home": {
-          "attackXg": 1.47,
-          "defenseXga": 1.31,
-          "cornersFor": 5.4,
-          "cornersAgainst": 4.5,
-          "form": [
-            "W",
-            "L",
-            "L",
-            "D",
-            "W"
-          ],
-          "elo": 1721,
-          "injuriesImpact": 0.04
-        },
-        "away": {
-          "attackXg": 1.42,
-          "defenseXga": 1.31,
-          "cornersFor": 5.2,
-          "cornersAgainst": 4.7,
-          "form": [
-            "W",
-            "D",
-            "L",
-            "D",
-            "L"
-          ],
-          "elo": 1742,
-          "injuriesImpact": 0.04
-        }
-      },
-      "markets": [
-        {
-          "id": "espn-premier-league-401879188-1",
-          "category": "main",
-          "market": "1X2",
-          "selection": "Manchester United",
-          "odds": 1.51,
-          "bookmaker": "DraftKings",
-          "vigGroup": "1x2"
-        },
-        {
-          "id": "espn-premier-league-401879188-x",
-          "category": "main",
-          "market": "1X2",
-          "selection": "Empate",
-          "odds": 4.4,
-          "bookmaker": "DraftKings",
-          "vigGroup": "1x2"
-        },
-        {
-          "id": "espn-premier-league-401879188-2",
-          "category": "main",
-          "market": "1X2",
-          "selection": "Sunderland",
-          "odds": 6.5,
-          "bookmaker": "DraftKings",
-          "vigGroup": "1x2"
-        },
-        {
-          "id": "espn-premier-league-401879188-ou",
-          "category": "goals",
-          "market": "Total Goles",
-          "selection": "Más de 2.5",
-          "odds": 1.65,
-          "bookmaker": "DraftKings"
-        }
-      ],
-      "playerProps": [],
-      "expertNotes": [
-        {
-          "source": "ESPN / DraftKings",
-          "tag": "Consenso",
-          "lean": "Línea real: MAN -195",
-          "summary": "Récord real — Manchester United: 3-5-9 (WLLDW) · Sunderland: 4-5-8 (WDLDL)."
-        }
-      ],
-      "keyFactors": [
-        "Forma real: WLLDW vs WDLDL",
-        "Récord real: 3-5-9 vs 4-5-8"
-      ]
-    },
-    {
-      "id": "espn-premier-league-401879187",
-      "sport": "football",
-      "leagueId": "premier-league",
-      "leagueName": "Premier League",
-      "country": "Inglaterra",
-      "homeTeam": "Newcastle United",
-      "awayTeam": "Nottingham Forest",
-      "kickoffIso": "2026-12-30T19:30Z",
-      "venue": "St. James' Park",
-      "matchStatus": "live",
-      "liveScore": {
-        "home": 2,
-        "away": 0,
-        "clock": "38'"
-      },
-      "dataSource": "live",
-      "footballStats": {
-        "home": {
-          "attackXg": 1.72,
-          "defenseXga": 1.13,
-          "cornersFor": 5.9,
-          "cornersAgainst": 4.3,
-          "form": [
-            "L",
-            "W",
-            "W",
-            "L",
-            "W"
-          ],
-          "elo": 1798,
-          "injuriesImpact": 0.04
-        },
-        "away": {
-          "attackXg": 1.44,
-          "defenseXga": 1.3,
-          "cornersFor": 5.2,
-          "cornersAgainst": 4.6,
-          "form": [
-            "L",
-            "W",
-            "D",
-            "D",
-            "D"
-          ],
-          "elo": 1749,
-          "injuriesImpact": 0.04
-        }
-      },
-      "markets": [
-        {
-          "id": "espn-premier-league-401879187-1",
-          "category": "main",
-          "market": "1X2",
-          "selection": "Newcastle United",
-          "odds": 1.91,
-          "bookmaker": "DraftKings",
-          "vigGroup": "1x2"
-        },
-        {
-          "id": "espn-premier-league-401879187-x",
-          "category": "main",
-          "market": "1X2",
-          "selection": "Empate",
-          "odds": 3.65,
-          "bookmaker": "DraftKings",
-          "vigGroup": "1x2"
-        },
-        {
-          "id": "espn-premier-league-401879187-2",
-          "category": "main",
-          "market": "1X2",
-          "selection": "Nottingham Forest",
-          "odds": 3.9,
-          "bookmaker": "DraftKings",
-          "vigGroup": "1x2"
-        },
-        {
-          "id": "espn-premier-league-401879187-ou",
-          "category": "goals",
-          "market": "Total Goles",
-          "selection": "Más de 2.5",
-          "odds": 1.77,
-          "bookmaker": "DraftKings"
-        }
-      ],
-      "playerProps": [],
-      "expertNotes": [
-        {
-          "source": "ESPN / DraftKings",
-          "tag": "Consenso",
-          "lean": "Línea real: NEW -110",
-          "summary": "Récord real — Newcastle United: 7-4-6 (LWWLW) · Nottingham Forest: 4-6-7 (LWDDD)."
-        }
-      ],
-      "keyFactors": [
-        "Forma real: LWWLW vs LWDDD",
-        "Récord real: 7-4-6 vs 4-6-7"
-      ]
-    },
-    {
-      "id": "espn-premier-league-401879194",
-      "sport": "football",
-      "leagueId": "premier-league",
-      "leagueName": "Premier League",
-      "country": "Inglaterra",
-      "homeTeam": "Aston Villa",
-      "awayTeam": "Liverpool",
-      "kickoffIso": "2026-12-30T20:15Z",
-      "venue": "Villa Park",
-      "matchStatus": "upcoming",
-      "dataSource": "live",
-      "footballStats": {
-        "home": {
-          "attackXg": 1.79,
-          "defenseXga": 1.08,
-          "cornersFor": 6,
-          "cornersAgainst": 4.2,
-          "form": [
-            "W",
-            "W",
-            "W",
-            "D",
-            "D"
-          ],
-          "elo": 1820,
-          "injuriesImpact": 0.04
-        },
-        "away": {
-          "attackXg": 1.7,
-          "defenseXga": 1.1,
-          "cornersFor": 5.7,
-          "cornersAgainst": 4.4,
-          "form": [
-            "D",
-            "W",
-            "W",
-            "D",
-            "L"
-          ],
-          "elo": 1834,
-          "injuriesImpact": 0.04
-        }
-      },
-      "markets": [
-        {
-          "id": "espn-premier-league-401879194-1",
-          "category": "main",
-          "market": "1X2",
-          "selection": "Aston Villa",
-          "odds": 2.6,
-          "bookmaker": "DraftKings",
-          "vigGroup": "1x2"
-        },
-        {
-          "id": "espn-premier-league-401879194-x",
-          "category": "main",
-          "market": "1X2",
-          "selection": "Empate",
-          "odds": 3.7,
-          "bookmaker": "DraftKings",
-          "vigGroup": "1x2"
-        },
-        {
-          "id": "espn-premier-league-401879194-2",
-          "category": "main",
-          "market": "1X2",
-          "selection": "Liverpool",
-          "odds": 2.55,
-          "bookmaker": "DraftKings",
-          "vigGroup": "1x2"
-        },
-        {
-          "id": "espn-premier-league-401879194-ou",
-          "category": "goals",
-          "market": "Total Goles",
-          "selection": "Más de 3.5",
-          "odds": 2.05,
-          "bookmaker": "DraftKings"
-        }
-      ],
-      "playerProps": [],
-      "expertNotes": [
-        {
-          "source": "ESPN / DraftKings",
-          "tag": "Consenso",
-          "lean": "Línea real: LIV +155",
-          "summary": "Récord real — Aston Villa: 7-7-3 (WWWDD) · Liverpool: 8-6-3 (DWWDL)."
-        }
-      ],
-      "keyFactors": [
-        "Forma real: WWWDD vs DWWDL",
-        "Récord real: 7-7-3 vs 8-6-3"
-      ]
-    },
-    {
-      "id": "espn-premier-league-401879189",
-      "sport": "football",
-      "leagueId": "premier-league",
-      "leagueName": "Premier League",
-      "country": "Inglaterra",
-      "homeTeam": "Ipswich Town",
-      "awayTeam": "Chelsea",
-      "kickoffIso": "2026-12-30T20:15Z",
-      "venue": "Portman Road",
-      "matchStatus": "upcoming",
-      "dataSource": "live",
-      "footballStats": {
-        "home": {
-          "attackXg": 1.45,
-          "defenseXga": 1.33,
-          "cornersFor": 5.4,
-          "cornersAgainst": 4.5,
-          "form": [
-            "D",
-            "L",
-            "L",
-            "L",
-            "L"
-          ],
-          "elo": 1713,
-          "injuriesImpact": 0.04
-        },
-        "away": {
-          "attackXg": 1.61,
-          "defenseXga": 1.17,
-          "cornersFor": 5.5,
-          "cornersAgainst": 4.5,
-          "form": [
-            "W",
-            "L",
-            "D",
-            "W",
-            "W"
-          ],
-          "elo": 1804,
-          "injuriesImpact": 0.04
-        }
-      },
-      "markets": [
-        {
-          "id": "espn-premier-league-401879189-1",
-          "category": "main",
-          "market": "1X2",
-          "selection": "Ipswich Town",
-          "odds": 5,
-          "bookmaker": "DraftKings",
-          "vigGroup": "1x2"
-        },
-        {
-          "id": "espn-premier-league-401879189-x",
-          "category": "main",
-          "market": "1X2",
-          "selection": "Empate",
-          "odds": 3.95,
-          "bookmaker": "DraftKings",
-          "vigGroup": "1x2"
-        },
-        {
-          "id": "espn-premier-league-401879189-2",
-          "category": "main",
-          "market": "1X2",
-          "selection": "Chelsea",
-          "odds": 1.69,
-          "bookmaker": "DraftKings",
-          "vigGroup": "1x2"
-        },
-        {
-          "id": "espn-premier-league-401879189-ou",
-          "category": "goals",
-          "market": "Total Goles",
-          "selection": "Más de 2.5",
-          "odds": 1.8,
-          "bookmaker": "DraftKings"
-        }
-      ],
-      "playerProps": [],
-      "expertNotes": [
-        {
-          "source": "ESPN / DraftKings",
-          "tag": "Consenso",
-          "lean": "Línea real: CHE -145",
-          "summary": "Récord real — Ipswich Town: 3-4-10 (DLLLL) · Chelsea: 8-2-7 (WLDWW)."
-        }
-      ],
-      "keyFactors": [
-        "Forma real: DLLLL vs WLDWW",
-        "Récord real: 3-4-10 vs 8-2-7"
-      ]
-    },
-    {
-      "id": "espn-primeira-liga-401885356",
-      "sport": "football",
-      "leagueId": "primeira-liga",
-      "leagueName": "Primeira Liga",
-      "country": "Portugal",
-      "homeTeam": "Estoril",
-      "awayTeam": "Alverca",
-      "kickoffIso": "2026-12-30T20:15Z",
-      "venue": "Estádio António Coimbra da Mota",
-      "matchStatus": "upcoming",
-      "dataSource": "live",
-      "footballStats": {
-        "home": {
-          "attackXg": 1.32,
-          "defenseXga": 1.43,
-          "cornersFor": 5.1,
-          "cornersAgainst": 4.6,
-          "form": [
-            "L",
-            "W",
-            "D",
-            "L",
-            "L"
-          ],
-          "elo": 1673,
-          "injuriesImpact": 0.04
-        },
-        "away": {
-          "attackXg": 1.49,
-          "defenseXga": 1.26,
-          "cornersFor": 5.3,
-          "cornersAgainst": 4.6,
-          "form": [
-            "L",
-            "L",
-            "W",
-            "W",
-            "D"
-          ],
-          "elo": 1765,
-          "injuriesImpact": 0.04
-        }
-      },
-      "markets": [
-        {
-          "id": "espn-primeira-liga-401885356-1",
-          "category": "main",
-          "market": "1X2",
-          "selection": "Estoril",
-          "odds": 2.85,
-          "bookmaker": "DraftKings",
-          "vigGroup": "1x2"
-        },
-        {
-          "id": "espn-primeira-liga-401885356-x",
-          "category": "main",
-          "market": "1X2",
-          "selection": "Empate",
-          "odds": 3.35,
-          "bookmaker": "DraftKings",
-          "vigGroup": "1x2"
-        },
-        {
-          "id": "espn-primeira-liga-401885356-2",
-          "category": "main",
-          "market": "1X2",
-          "selection": "Alverca",
-          "odds": 2.45,
-          "bookmaker": "DraftKings",
-          "vigGroup": "1x2"
-        },
-        {
-          "id": "espn-primeira-liga-401885356-ou",
-          "category": "goals",
-          "market": "Total Goles",
-          "selection": "Más de 2.5",
-          "odds": 1.77,
-          "bookmaker": "DraftKings"
-        }
-      ],
-      "playerProps": [],
-      "expertNotes": [
-        {
-          "source": "ESPN / DraftKings",
-          "tag": "Consenso",
-          "lean": "Línea real: ALV +145",
-          "summary": "Récord real — Estoril: 1-3-10 (LWDLL) · Alverca: 5-3-7 (LLWWD)."
-        }
-      ],
-      "keyFactors": [
-        "Forma real: LWDLL vs LLWWD",
-        "Récord real: 1-3-10 vs 5-3-7"
-      ]
-    },
     {
       "id": "espn-nba-401910220",
       "sport": "nba",
@@ -797,13 +12,18 @@
       "awayTeam": "New Orleans Pelicans",
       "kickoffIso": "2026-12-31T00:00Z",
       "venue": "Little Caesars Arena",
-      "matchStatus": "upcoming",
+      "matchStatus": "live",
+      "liveScore": {
+        "home": 100,
+        "away": 80,
+        "clock": "6:18 - 4th"
+      },
       "dataSource": "live",
       "nbaStats": {
         "home": {
-          "offRating": 117.4,
+          "offRating": 116.5,
           "defRating": 113.1,
-          "pace": 95.8,
+          "pace": 99.6,
           "form": [
             "W",
             "L",
@@ -815,9 +35,9 @@
           "injuriesImpact": 0.03
         },
         "away": {
-          "offRating": 108.6,
+          "offRating": 109.5,
           "defRating": 117.4,
-          "pace": 95.8,
+          "pace": 99.6,
           "form": [
             "W",
             "L",
@@ -829,151 +49,19 @@
           "injuriesImpact": 0.03
         }
       },
-      "markets": [
-        {
-          "id": "espn-nba-401910220-ml1",
-          "category": "main",
-          "market": "Moneyline",
-          "selection": "Detroit Pistons",
-          "odds": 1.25,
-          "bookmaker": "Draft Kings",
-          "vigGroup": "ml"
-        },
-        {
-          "id": "espn-nba-401910220-ml2",
-          "category": "main",
-          "market": "Moneyline",
-          "selection": "New Orleans Pelicans",
-          "odds": 4.13,
-          "bookmaker": "Draft Kings",
-          "vigGroup": "ml"
-        },
-        {
-          "id": "espn-nba-401910220-ou",
-          "category": "goals",
-          "market": "Total Puntos",
-          "selection": "Más de 217.5",
-          "odds": 1.88,
-          "bookmaker": "Draft Kings"
-        },
-        {
-          "id": "espn-nba-401910220-spr",
-          "category": "handicap",
-          "market": "Hándicap (Spread)",
-          "selection": "Detroit Pistons -9.5",
-          "odds": 1.88,
-          "bookmaker": "Draft Kings"
-        }
-      ],
-      "playerProps": [
-        {
-          "id": "espn-nba-401910220-home-pointsPerGame",
-          "name": "Duncan Robinson",
-          "team": "home",
-          "teamName": "Detroit Pistons",
-          "position": "F",
-          "statLabel": "Puntos (14.5+)",
-          "streakText": "Promedio real temporada: 15.2 PUN/juego",
-          "line": 14.5,
-          "average": 15.2,
-          "stdDev": 5.8,
-          "hitRateLast10": 0.6379999999999999,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910220-home-reboundsPerGame",
-          "name": "Ausar Thompson",
-          "team": "home",
-          "teamName": "Detroit Pistons",
-          "position": "G",
-          "statLabel": "Rebotes (7.5+)",
-          "streakText": "Promedio real temporada: 8.5 REB/juego",
-          "line": 7.5,
-          "average": 8.5,
-          "stdDev": 2.7,
-          "hitRateLast10": 0.68,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910220-home-assistsPerGame",
-          "name": "Ausar Thompson",
-          "team": "home",
-          "teamName": "Detroit Pistons",
-          "position": "G",
-          "statLabel": "Asistencias (4.5+)",
-          "streakText": "Promedio real temporada: 5.8 ASI/juego",
-          "line": 4.5,
-          "average": 5.8,
-          "stdDev": 2.3,
-          "hitRateLast10": 0.722,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910220-away-pointsPerGame",
-          "name": "Zion Williamson",
-          "team": "away",
-          "teamName": "New Orleans Pelicans",
-          "position": "F",
-          "statLabel": "Puntos (21.5+)",
-          "streakText": "Promedio real temporada: 22.3 PUN/juego",
-          "line": 21.5,
-          "average": 22.3,
-          "stdDev": 5.8,
-          "hitRateLast10": 0.6520000000000001,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910220-away-reboundsPerGame",
-          "name": "Yves Missi",
-          "team": "away",
-          "teamName": "New Orleans Pelicans",
-          "position": "C",
-          "statLabel": "Rebotes (6.5+)",
-          "streakText": "Promedio real temporada: 7.3 REB/juego",
-          "line": 6.5,
-          "average": 7.3,
-          "stdDev": 2.7,
-          "hitRateLast10": 0.652,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910220-away-assistsPerGame",
-          "name": "Jeremiah Fears",
-          "team": "away",
-          "teamName": "New Orleans Pelicans",
-          "position": "G",
-          "statLabel": "Asistencias (4.5+)",
-          "streakText": "Promedio real temporada: 5.3 ASI/juego",
-          "line": 4.5,
-          "average": 5.3,
-          "stdDev": 2.3,
-          "hitRateLast10": 0.652,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        }
-      ],
+      "markets": [],
+      "playerProps": [],
       "expertNotes": [
         {
-          "source": "ESPN / Draft Kings",
+          "source": "ESPN / DraftKings",
           "tag": "Consenso",
-          "lean": "Línea real: DET -9.5",
+          "lean": "Programado",
           "summary": "Récord real — Detroit Pistons: 19-13 · New Orleans Pelicans: 8-26."
         }
       ],
       "keyFactors": [
         "Récord real: 19-13 vs 8-26",
-        "Total Draft Kings: 217.5 pts"
+        "Sin línea Over/Under aún"
       ]
     },
     {
@@ -986,13 +74,18 @@
       "awayTeam": "Washington Wizards",
       "kickoffIso": "2026-12-31T00:30Z",
       "venue": "Scotiabank Arena",
-      "matchStatus": "upcoming",
+      "matchStatus": "live",
+      "liveScore": {
+        "home": 83,
+        "away": 68,
+        "clock": "5:53 - 3rd"
+      },
       "dataSource": "live",
       "nbaStats": {
         "home": {
-          "offRating": 114.6,
+          "offRating": 113,
           "defRating": 115.3,
-          "pace": 95.8,
+          "pace": 99.6,
           "form": [
             "W",
             "L",
@@ -1004,9 +97,9 @@
           "injuriesImpact": 0.03
         },
         "away": {
-          "offRating": 110.6,
+          "offRating": 112.2,
           "defRating": 115.8,
-          "pace": 95.8,
+          "pace": 99.6,
           "form": [
             "W",
             "L",
@@ -1018,151 +111,19 @@
           "injuriesImpact": 0.03
         }
       },
-      "markets": [
-        {
-          "id": "espn-nba-401910221-ml1",
-          "category": "main",
-          "market": "Moneyline",
-          "selection": "Toronto Raptors",
-          "odds": 1.31,
-          "bookmaker": "Draft Kings",
-          "vigGroup": "ml"
-        },
-        {
-          "id": "espn-nba-401910221-ml2",
-          "category": "main",
-          "market": "Moneyline",
-          "selection": "Washington Wizards",
-          "odds": 3.63,
-          "bookmaker": "Draft Kings",
-          "vigGroup": "ml"
-        },
-        {
-          "id": "espn-nba-401910221-ou",
-          "category": "goals",
-          "market": "Total Puntos",
-          "selection": "Más de 217.5",
-          "odds": 1.87,
-          "bookmaker": "Draft Kings"
-        },
-        {
-          "id": "espn-nba-401910221-spr",
-          "category": "handicap",
-          "market": "Hándicap (Spread)",
-          "selection": "Toronto Raptors -8.5",
-          "odds": 1.91,
-          "bookmaker": "Draft Kings"
-        }
-      ],
-      "playerProps": [
-        {
-          "id": "espn-nba-401910221-home-pointsPerGame",
-          "name": "RJ Barrett",
-          "team": "home",
-          "teamName": "Toronto Raptors",
-          "position": "F",
-          "statLabel": "Puntos (19.5+)",
-          "streakText": "Promedio real temporada: 20.0 PUN/juego",
-          "line": 19.5,
-          "average": 20,
-          "stdDev": 5.8,
-          "hitRateLast10": 0.6100000000000001,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910221-home-reboundsPerGame",
-          "name": "Jakob Poeltl",
-          "team": "home",
-          "teamName": "Toronto Raptors",
-          "position": "C",
-          "statLabel": "Rebotes (6.5+)",
-          "streakText": "Promedio real temporada: 7.4 REB/juego",
-          "line": 6.5,
-          "average": 7.4,
-          "stdDev": 2.7,
-          "hitRateLast10": 0.6660000000000001,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910221-home-assistsPerGame",
-          "name": "Immanuel Quickley",
-          "team": "home",
-          "teamName": "Toronto Raptors",
-          "position": "G",
-          "statLabel": "Asistencias (6.5+)",
-          "streakText": "Promedio real temporada: 7.1 ASI/juego",
-          "line": 6.5,
-          "average": 7.1,
-          "stdDev": 2.3,
-          "hitRateLast10": 0.624,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910221-away-pointsPerGame",
-          "name": "Trae Young",
-          "team": "away",
-          "teamName": "Washington Wizards",
-          "position": "G",
-          "statLabel": "Puntos (16.5+)",
-          "streakText": "Promedio real temporada: 17.4 PUN/juego",
-          "line": 16.5,
-          "average": 17.4,
-          "stdDev": 5.8,
-          "hitRateLast10": 0.6659999999999998,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910221-away-reboundsPerGame",
-          "name": "AJ Dybantsa",
-          "team": "away",
-          "teamName": "Washington Wizards",
-          "position": "F",
-          "statLabel": "Rebotes (6.5+)",
-          "streakText": "Promedio real temporada: 7.0 REB/juego",
-          "line": 6.5,
-          "average": 7,
-          "stdDev": 2.7,
-          "hitRateLast10": 0.6100000000000001,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910221-away-assistsPerGame",
-          "name": "Trae Young",
-          "team": "away",
-          "teamName": "Washington Wizards",
-          "position": "G",
-          "statLabel": "Asistencias (8.5+)",
-          "streakText": "Promedio real temporada: 9.1 ASI/juego",
-          "line": 8.5,
-          "average": 9.1,
-          "stdDev": 2.3,
-          "hitRateLast10": 0.624,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        }
-      ],
+      "markets": [],
+      "playerProps": [],
       "expertNotes": [
         {
-          "source": "ESPN / Draft Kings",
+          "source": "ESPN / DraftKings",
           "tag": "Consenso",
-          "lean": "Línea real: TOR -8.5",
+          "lean": "Programado",
           "summary": "Récord real — Toronto Raptors: 13-19 · Washington Wizards: 12-21."
         }
       ],
       "keyFactors": [
         "Récord real: 13-19 vs 12-21",
-        "Total Draft Kings: 217.5 pts"
+        "Sin línea Over/Under aún"
       ]
     },
     {
@@ -1175,13 +136,18 @@
       "awayTeam": "Boston Celtics",
       "kickoffIso": "2026-12-31T01:00Z",
       "venue": "United Center",
-      "matchStatus": "upcoming",
+      "matchStatus": "live",
+      "liveScore": {
+        "home": 51,
+        "away": 57,
+        "clock": "End of 3rd"
+      },
       "dataSource": "live",
       "nbaStats": {
         "home": {
-          "offRating": 110.4,
+          "offRating": 111.9,
           "defRating": 115.3,
-          "pace": 99.3,
+          "pace": 99.6,
           "form": [
             "W",
             "L",
@@ -1193,9 +159,9 @@
           "injuriesImpact": 0.03
         },
         "away": {
-          "offRating": 120.2,
+          "offRating": 118.7,
           "defRating": 111.2,
-          "pace": 99.3,
+          "pace": 99.6,
           "form": [
             "W",
             "L",
@@ -1207,151 +173,19 @@
           "injuriesImpact": 0.03
         }
       },
-      "markets": [
-        {
-          "id": "espn-nba-401910222-ml1",
-          "category": "main",
-          "market": "Moneyline",
-          "selection": "Chicago Bulls",
-          "odds": 5.45,
-          "bookmaker": "Draft Kings",
-          "vigGroup": "ml"
-        },
-        {
-          "id": "espn-nba-401910222-ml2",
-          "category": "main",
-          "market": "Moneyline",
-          "selection": "Boston Celtics",
-          "odds": 1.17,
-          "bookmaker": "Draft Kings",
-          "vigGroup": "ml"
-        },
-        {
-          "id": "espn-nba-401910222-ou",
-          "category": "goals",
-          "market": "Total Puntos",
-          "selection": "Más de 225.5",
-          "odds": 1.91,
-          "bookmaker": "Draft Kings"
-        },
-        {
-          "id": "espn-nba-401910222-spr",
-          "category": "handicap",
-          "market": "Hándicap (Spread)",
-          "selection": "Chicago Bulls +12.5",
-          "odds": 1.88,
-          "bookmaker": "Draft Kings"
-        }
-      ],
-      "playerProps": [
-        {
-          "id": "espn-nba-401910222-home-pointsPerGame",
-          "name": "Norman Powell",
-          "team": "home",
-          "teamName": "Chicago Bulls",
-          "position": "G",
-          "statLabel": "Puntos (20.5+)",
-          "streakText": "Promedio real temporada: 21.0 PUN/juego",
-          "line": 20.5,
-          "average": 21,
-          "stdDev": 5.8,
-          "hitRateLast10": 0.6100000000000001,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910222-home-reboundsPerGame",
-          "name": "Josh Giddey",
-          "team": "home",
-          "teamName": "Chicago Bulls",
-          "position": "G",
-          "statLabel": "Rebotes (5.5+)",
-          "streakText": "Promedio real temporada: 6.8 REB/juego",
-          "line": 5.5,
-          "average": 6.8,
-          "stdDev": 2.7,
-          "hitRateLast10": 0.722,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910222-home-assistsPerGame",
-          "name": "Josh Giddey",
-          "team": "home",
-          "teamName": "Chicago Bulls",
-          "position": "G",
-          "statLabel": "Asistencias (8.5+)",
-          "streakText": "Promedio real temporada: 9.0 ASI/juego",
-          "line": 8.5,
-          "average": 9,
-          "stdDev": 2.3,
-          "hitRateLast10": 0.6100000000000001,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910222-away-pointsPerGame",
-          "name": "Jayson Tatum",
-          "team": "away",
-          "teamName": "Boston Celtics",
-          "position": "F",
-          "statLabel": "Puntos (26.5+)",
-          "streakText": "Promedio real temporada: 27.6 PUN/juego",
-          "line": 26.5,
-          "average": 27.6,
-          "stdDev": 5.8,
-          "hitRateLast10": 0.6940000000000003,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910222-away-reboundsPerGame",
-          "name": "Neemias Queta",
-          "team": "away",
-          "teamName": "Boston Celtics",
-          "position": "C",
-          "statLabel": "Rebotes (6.5+)",
-          "streakText": "Promedio real temporada: 7.7 REB/juego",
-          "line": 6.5,
-          "average": 7.7,
-          "stdDev": 2.7,
-          "hitRateLast10": 0.7080000000000001,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910222-away-assistsPerGame",
-          "name": "Jayson Tatum",
-          "team": "away",
-          "teamName": "Boston Celtics",
-          "position": "F",
-          "statLabel": "Asistencias (5.5+)",
-          "streakText": "Promedio real temporada: 6.9 ASI/juego",
-          "line": 5.5,
-          "average": 6.9,
-          "stdDev": 2.3,
-          "hitRateLast10": 0.7360000000000001,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        }
-      ],
+      "markets": [],
+      "playerProps": [],
       "expertNotes": [
         {
-          "source": "ESPN / Draft Kings",
+          "source": "ESPN / DraftKings",
           "tag": "Consenso",
-          "lean": "Línea real: BOS -12.5",
+          "lean": "Programado",
           "summary": "Récord real — Chicago Bulls: 13-19 · Boston Celtics: 24-8."
         }
       ],
       "keyFactors": [
         "Récord real: 13-19 vs 24-8",
-        "Total Draft Kings: 225.5 pts"
+        "Sin línea Over/Under aún"
       ]
     },
     {
@@ -1364,13 +198,18 @@
       "awayTeam": "Philadelphia 76ers",
       "kickoffIso": "2026-12-31T02:00Z",
       "venue": "Mortgage Matchup Center",
-      "matchStatus": "upcoming",
+      "matchStatus": "live",
+      "liveScore": {
+        "home": 14,
+        "away": 8,
+        "clock": "6:57 - 1st"
+      },
       "dataSource": "live",
       "nbaStats": {
         "home": {
-          "offRating": 114.9,
+          "offRating": 113.7,
           "defRating": 114.2,
-          "pace": 98,
+          "pace": 99.6,
           "form": [
             "W",
             "L",
@@ -1382,9 +221,9 @@
           "injuriesImpact": 0.03
         },
         "away": {
-          "offRating": 115.8,
+          "offRating": 117,
           "defRating": 112.2,
-          "pace": 98,
+          "pace": 99.6,
           "form": [
             "W",
             "L",
@@ -1396,151 +235,19 @@
           "injuriesImpact": 0.03
         }
       },
-      "markets": [
-        {
-          "id": "espn-nba-401910223-ml1",
-          "category": "main",
-          "market": "Moneyline",
-          "selection": "Phoenix Suns",
-          "odds": 1.68,
-          "bookmaker": "Draft Kings",
-          "vigGroup": "ml"
-        },
-        {
-          "id": "espn-nba-401910223-ml2",
-          "category": "main",
-          "market": "Moneyline",
-          "selection": "Philadelphia 76ers",
-          "odds": 2.25,
-          "bookmaker": "Draft Kings",
-          "vigGroup": "ml"
-        },
-        {
-          "id": "espn-nba-401910223-ou",
-          "category": "goals",
-          "market": "Total Puntos",
-          "selection": "Más de 222.5",
-          "odds": 1.93,
-          "bookmaker": "Draft Kings"
-        },
-        {
-          "id": "espn-nba-401910223-spr",
-          "category": "handicap",
-          "market": "Hándicap (Spread)",
-          "selection": "Phoenix Suns -3.5",
-          "odds": 1.95,
-          "bookmaker": "Draft Kings"
-        }
-      ],
-      "playerProps": [
-        {
-          "id": "espn-nba-401910223-home-pointsPerGame",
-          "name": "Devin Booker",
-          "team": "home",
-          "teamName": "Phoenix Suns",
-          "position": "G",
-          "statLabel": "Puntos (25.5+)",
-          "streakText": "Promedio real temporada: 26.8 PUN/juego",
-          "line": 25.5,
-          "average": 26.8,
-          "stdDev": 5.8,
-          "hitRateLast10": 0.7220000000000002,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910223-home-reboundsPerGame",
-          "name": "Miles Bridges",
-          "team": "home",
-          "teamName": "Phoenix Suns",
-          "position": "F",
-          "statLabel": "Rebotes (5.5+)",
-          "streakText": "Promedio real temporada: 6.5 REB/juego",
-          "line": 5.5,
-          "average": 6.5,
-          "stdDev": 2.7,
-          "hitRateLast10": 0.68,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910223-home-assistsPerGame",
-          "name": "Devin Booker",
-          "team": "home",
-          "teamName": "Phoenix Suns",
-          "position": "G",
-          "statLabel": "Asistencias (3.5+)",
-          "streakText": "Promedio real temporada: 4.9 ASI/juego",
-          "line": 3.5,
-          "average": 4.9,
-          "stdDev": 2.3,
-          "hitRateLast10": 0.7360000000000001,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910223-away-pointsPerGame",
-          "name": "Tyrese Maxey",
-          "team": "away",
-          "teamName": "Philadelphia 76ers",
-          "position": "G",
-          "statLabel": "Puntos (23.5+)",
-          "streakText": "Promedio real temporada: 24.5 PUN/juego",
-          "line": 23.5,
-          "average": 24.5,
-          "stdDev": 5.8,
-          "hitRateLast10": 0.68,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910223-away-reboundsPerGame",
-          "name": "Joel Embiid",
-          "team": "away",
-          "teamName": "Philadelphia 76ers",
-          "position": "C",
-          "statLabel": "Rebotes (8.5+)",
-          "streakText": "Promedio real temporada: 9.0 REB/juego",
-          "line": 8.5,
-          "average": 9,
-          "stdDev": 2.7,
-          "hitRateLast10": 0.6100000000000001,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910223-away-assistsPerGame",
-          "name": "Tyrese Maxey",
-          "team": "away",
-          "teamName": "Philadelphia 76ers",
-          "position": "G",
-          "statLabel": "Asistencias (4.5+)",
-          "streakText": "Promedio real temporada: 5.2 ASI/juego",
-          "line": 4.5,
-          "average": 5.2,
-          "stdDev": 2.3,
-          "hitRateLast10": 0.6380000000000001,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        }
-      ],
+      "markets": [],
+      "playerProps": [],
       "expertNotes": [
         {
-          "source": "ESPN / Draft Kings",
+          "source": "ESPN / DraftKings",
           "tag": "Consenso",
-          "lean": "Línea real: PHX -3.5",
+          "lean": "Programado",
           "summary": "Récord real — Phoenix Suns: 16-16 · Philadelphia 76ers: 22-11."
         }
       ],
       "keyFactors": [
         "Récord real: 16-16 vs 22-11",
-        "Total Draft Kings: 222.5 pts"
+        "Sin línea Over/Under aún"
       ]
     },
     {
@@ -1553,13 +260,18 @@
       "awayTeam": "New York Knicks",
       "kickoffIso": "2026-12-31T02:00Z",
       "venue": "Delta Center",
-      "matchStatus": "upcoming",
+      "matchStatus": "live",
+      "liveScore": {
+        "home": 10,
+        "away": 22,
+        "clock": "7:33 - 1st"
+      },
       "dataSource": "live",
       "nbaStats": {
         "home": {
-          "offRating": 109.9,
+          "offRating": 110.4,
           "defRating": 116.9,
-          "pace": 99.3,
+          "pace": 99.6,
           "form": [
             "W",
             "L",
@@ -1571,9 +283,9 @@
           "injuriesImpact": 0.03
         },
         "away": {
-          "offRating": 115.3,
+          "offRating": 114.8,
           "defRating": 114.2,
-          "pace": 99.3,
+          "pace": 99.6,
           "form": [
             "W",
             "L",
@@ -1585,151 +297,19 @@
           "injuriesImpact": 0.03
         }
       },
-      "markets": [
-        {
-          "id": "espn-nba-401910224-ml1",
-          "category": "main",
-          "market": "Moneyline",
-          "selection": "Utah Jazz",
-          "odds": 2.69,
-          "bookmaker": "Draft Kings",
-          "vigGroup": "ml"
-        },
-        {
-          "id": "espn-nba-401910224-ml2",
-          "category": "main",
-          "market": "Moneyline",
-          "selection": "New York Knicks",
-          "odds": 1.49,
-          "bookmaker": "Draft Kings",
-          "vigGroup": "ml"
-        },
-        {
-          "id": "espn-nba-401910224-ou",
-          "category": "goals",
-          "market": "Total Puntos",
-          "selection": "Más de 225.5",
-          "odds": 1.93,
-          "bookmaker": "Draft Kings"
-        },
-        {
-          "id": "espn-nba-401910224-spr",
-          "category": "handicap",
-          "market": "Hándicap (Spread)",
-          "selection": "Utah Jazz +5.5",
-          "odds": 1.85,
-          "bookmaker": "Draft Kings"
-        }
-      ],
-      "playerProps": [
-        {
-          "id": "espn-nba-401910224-home-pointsPerGame",
-          "name": "Keyonte George",
-          "team": "home",
-          "teamName": "Utah Jazz",
-          "position": "G",
-          "statLabel": "Puntos (19.5+)",
-          "streakText": "Promedio real temporada: 20.2 PUN/juego",
-          "line": 19.5,
-          "average": 20.2,
-          "stdDev": 5.8,
-          "hitRateLast10": 0.6379999999999999,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910224-home-reboundsPerGame",
-          "name": "Jaxson Hayes",
-          "team": "home",
-          "teamName": "Utah Jazz",
-          "position": "C",
-          "statLabel": "Rebotes (5.5+)",
-          "streakText": "Promedio real temporada: 6.2 REB/juego",
-          "line": 5.5,
-          "average": 6.2,
-          "stdDev": 2.7,
-          "hitRateLast10": 0.6380000000000001,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910224-home-assistsPerGame",
-          "name": "Keyonte George",
-          "team": "home",
-          "teamName": "Utah Jazz",
-          "position": "G",
-          "statLabel": "Asistencias (6.5+)",
-          "streakText": "Promedio real temporada: 7.3 ASI/juego",
-          "line": 6.5,
-          "average": 7.3,
-          "stdDev": 2.3,
-          "hitRateLast10": 0.652,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910224-away-pointsPerGame",
-          "name": "Jalen Brunson",
-          "team": "away",
-          "teamName": "New York Knicks",
-          "position": "G",
-          "statLabel": "Puntos (24.5+)",
-          "streakText": "Promedio real temporada: 25.7 PUN/juego",
-          "line": 24.5,
-          "average": 25.7,
-          "stdDev": 5.8,
-          "hitRateLast10": 0.708,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910224-away-reboundsPerGame",
-          "name": "Karl-Anthony Towns",
-          "team": "away",
-          "teamName": "New York Knicks",
-          "position": "C",
-          "statLabel": "Rebotes (12.5+)",
-          "streakText": "Promedio real temporada: 13.4 REB/juego",
-          "line": 12.5,
-          "average": 13.4,
-          "stdDev": 2.7,
-          "hitRateLast10": 0.6660000000000001,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        },
-        {
-          "id": "espn-nba-401910224-away-assistsPerGame",
-          "name": "Jalen Brunson",
-          "team": "away",
-          "teamName": "New York Knicks",
-          "position": "G",
-          "statLabel": "Asistencias (5.5+)",
-          "streakText": "Promedio real temporada: 6.1 ASI/juego",
-          "line": 5.5,
-          "average": 6.1,
-          "stdDev": 2.3,
-          "hitRateLast10": 0.624,
-          "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
-          "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
-        }
-      ],
+      "markets": [],
+      "playerProps": [],
       "expertNotes": [
         {
-          "source": "ESPN / Draft Kings",
+          "source": "ESPN / DraftKings",
           "tag": "Consenso",
-          "lean": "Línea real: NY -5.5",
+          "lean": "Programado",
           "summary": "Récord real — Utah Jazz: 9-24 · New York Knicks: 16-16."
         }
       ],
       "keyFactors": [
         "Récord real: 9-24 vs 16-16",
-        "Total Draft Kings: 225.5 pts"
+        "Sin línea Over/Under aún"
       ]
     },
     {
@@ -1746,9 +326,9 @@
       "dataSource": "live",
       "nbaStats": {
         "home": {
-          "offRating": 112.3,
+          "offRating": 113.1,
           "defRating": 114.4,
-          "pace": 98,
+          "pace": 96.7,
           "form": [
             "W",
             "L",
@@ -1760,9 +340,9 @@
           "injuriesImpact": 0.03
         },
         "away": {
-          "offRating": 118.5,
+          "offRating": 117.7,
           "defRating": 112,
-          "pace": 98,
+          "pace": 96.7,
           "form": [
             "W",
             "L",
@@ -1780,8 +360,8 @@
           "category": "main",
           "market": "Moneyline",
           "selection": "Golden State Warriors",
-          "odds": 3.5,
-          "bookmaker": "Draft Kings",
+          "odds": 2.55,
+          "bookmaker": "DraftKings",
           "vigGroup": "ml"
         },
         {
@@ -1789,25 +369,25 @@
           "category": "main",
           "market": "Moneyline",
           "selection": "Houston Rockets",
-          "odds": 1.32,
-          "bookmaker": "Draft Kings",
+          "odds": 1.54,
+          "bookmaker": "DraftKings",
           "vigGroup": "ml"
         },
         {
           "id": "espn-nba-401910225-ou",
           "category": "goals",
           "market": "Total Puntos",
-          "selection": "Más de 222.5",
-          "odds": 1.88,
-          "bookmaker": "Draft Kings"
+          "selection": "Más de 219.5",
+          "odds": 1.91,
+          "bookmaker": "DraftKings"
         },
         {
           "id": "espn-nba-401910225-spr",
           "category": "handicap",
           "market": "Hándicap (Spread)",
-          "selection": "Golden State Warriors +8.5",
-          "odds": 1.87,
-          "bookmaker": "Draft Kings"
+          "selection": "Golden State Warriors +4.5",
+          "odds": 1.9,
+          "bookmaker": "DraftKings"
         }
       ],
       "playerProps": [
@@ -1824,7 +404,7 @@
           "stdDev": 5.8,
           "hitRateLast10": 0.6659999999999998,
           "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
+          "bookmaker": "DraftKings",
           "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
         },
         {
@@ -1840,7 +420,7 @@
           "stdDev": 2.7,
           "hitRateLast10": 0.6380000000000001,
           "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
+          "bookmaker": "DraftKings",
           "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
         },
         {
@@ -1856,7 +436,7 @@
           "stdDev": 2.3,
           "hitRateLast10": 0.652,
           "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
+          "bookmaker": "DraftKings",
           "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
         },
         {
@@ -1872,7 +452,7 @@
           "stdDev": 5.8,
           "hitRateLast10": 0.6379999999999999,
           "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
+          "bookmaker": "DraftKings",
           "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
         },
         {
@@ -1888,7 +468,7 @@
           "stdDev": 2.7,
           "hitRateLast10": 0.6379999999999999,
           "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
+          "bookmaker": "DraftKings",
           "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
         },
         {
@@ -1904,21 +484,21 @@
           "stdDev": 2.3,
           "hitRateLast10": 0.6380000000000001,
           "oddsOver": 1.88,
-          "bookmaker": "Draft Kings",
+          "bookmaker": "DraftKings",
           "confidenceNote": "Dato real obtenido de ESPN Scoreboard Leaders."
         }
       ],
       "expertNotes": [
         {
-          "source": "ESPN / Draft Kings",
+          "source": "ESPN / DraftKings",
           "tag": "Consenso",
-          "lean": "Línea real: HOU -8.5",
+          "lean": "Línea real: HOU -4.5",
           "summary": "Récord real — Golden State Warriors: 16-17 · Houston Rockets: 22-10."
         }
       ],
       "keyFactors": [
         "Récord real: 16-17 vs 22-10",
-        "Total Draft Kings: 222.5 pts"
+        "Total DraftKings: 219.5 pts"
       ]
     },
     {
@@ -2853,7 +1433,7 @@
           "category": "goals",
           "market": "Total Goles",
           "selection": "Más de 3.5",
-          "odds": 1.74,
+          "odds": 1.71,
           "bookmaker": "DraftKings"
         }
       ],
