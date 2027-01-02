@@ -171,18 +171,37 @@ export interface RecommendedPick {
   reason: string;
 }
 
-/** Clasifica mercados reales y props en 3 niveles para el talón recomendado. */
+/**
+ * Clasifica mercados reales y props de TODOS los partidos en 3 niveles,
+ * además de devolver el mejor pick estadístico de cada partido individual.
+ */
 export function buildStatisticalPicks(
   enriched: Array<{ match: MatchItem; sim: SimResult }>
-): { safe: RecommendedPick[]; balanced: RecommendedPick[]; risky: RecommendedPick[] } {
-  const pool: Omit<RecommendedPick, 'tier'>[] = [];
+): {
+  all: RecommendedPick[];
+  byMatch: RecommendedPick[];
+  safe: RecommendedPick[];
+  balanced: RecommendedPick[];
+  risky: RecommendedPick[];
+} {
+  const pool: RecommendedPick[] = [];
+  const byMatch: RecommendedPick[] = [];
 
   for (const { match, sim } of enriched) {
     const matchLabel = `${match.homeTeam} vs ${match.awayTeam}`;
     const evals = evaluateMatchMarkets(match, sim);
+    const matchCandidates: RecommendedPick[] = [];
+
     for (const ev of evals) {
-      pool.push({
+      const tier: RecommendedPick['tier'] =
+        ev.modelProb >= 0.62 && ev.option.odds <= 1.9
+          ? 'safe'
+          : ev.evPct >= 2 && ev.modelProb >= 0.4
+          ? 'balanced'
+          : 'risky';
+      const item: RecommendedPick = {
         id: ev.option.id,
+        tier,
         matchId: match.id,
         matchLabel,
         leagueName: match.leagueName,
@@ -194,14 +213,20 @@ export function buildStatisticalPicks(
         modelProb: ev.modelProb,
         evPct: ev.evPct,
         kellyPct: ev.kellyPct,
-        reason: `${sim.runs.toLocaleString()} sim. Monte Carlo · cuota justa ${(1 / Math.max(0.02, ev.modelProb)).toFixed(2)}`,
-      });
+        reason: `${sim.runs.toLocaleString()} sim. · cuota justa ${(1 / Math.max(0.02, ev.modelProb)).toFixed(2)}`,
+      };
+      pool.push(item);
+      matchCandidates.push(item);
     }
+
     for (const p of match.playerProps) {
       const prob = propOverProbability(p.average, p.stdDev, p.line, p.hitRateLast10, match.sport);
       const evPct = expectedValuePct(prob, p.oddsOver);
-      pool.push({
+      const tier: RecommendedPick['tier'] =
+        prob >= 0.62 ? 'safe' : evPct >= 2 ? 'balanced' : 'risky';
+      const item: RecommendedPick = {
         id: p.id,
+        tier,
         matchId: match.id,
         matchLabel,
         leagueName: match.leagueName,
@@ -214,31 +239,33 @@ export function buildStatisticalPicks(
         evPct,
         kellyPct: kellyStakePct(prob, p.oddsOver, 0.25, 3.5),
         reason: p.streakText,
-      });
+      };
+      pool.push(item);
+      matchCandidates.push(item);
+    }
+
+    // Garantizar que CADA partido tenga al menos su mejor pick estadístico en el talón
+    if (matchCandidates.length > 0) {
+      const bestForMatch = [...matchCandidates].sort(
+        (a, b) => b.evPct * 0.6 + b.modelProb * 100 * 0.4 - (a.evPct * 0.6 + a.modelProb * 100 * 0.4)
+      )[0];
+      byMatch.push(bestForMatch);
     }
   }
 
   const safe = pool
-    .filter((p) => p.modelProb >= 0.62 && p.odds >= 1.15 && p.odds <= 1.85)
-    .sort((a, b) => b.modelProb - a.modelProb || b.evPct - a.evPct)
-    .slice(0, 8)
-    .map((p) => ({ ...p, tier: 'safe' as const }));
-
-  const usedIds = new Set(safe.map((p) => p.id));
+    .filter((p) => p.modelProb >= 0.62 && p.odds >= 1.12 && p.odds <= 1.9)
+    .sort((a, b) => b.modelProb - a.modelProb || b.evPct - a.evPct);
 
   const balanced = pool
-    .filter((p) => !usedIds.has(p.id) && p.evPct >= 2 && p.modelProb >= 0.42 && p.modelProb <= 0.78)
-    .sort((a, b) => b.evPct - a.evPct)
-    .slice(0, 8)
-    .map((p) => ({ ...p, tier: 'balanced' as const }));
-
-  balanced.forEach((p) => usedIds.add(p.id));
+    .filter((p) => p.evPct >= 2 && p.modelProb >= 0.4 && p.modelProb <= 0.85)
+    .sort((a, b) => b.evPct - a.evPct);
 
   const risky = pool
-    .filter((p) => !usedIds.has(p.id) && p.odds >= 2.1 && p.modelProb >= 0.25)
-    .sort((a, b) => b.evPct - a.evPct || b.modelProb - a.modelProb)
-    .slice(0, 8)
-    .map((p) => ({ ...p, tier: 'risky' as const }));
+    .filter((p) => p.odds >= 2.05 && p.modelProb >= 0.22)
+    .sort((a, b) => b.evPct - a.evPct || b.modelProb - a.modelProb);
 
-  return { safe, balanced, risky };
+  const all = [...pool].sort((a, b) => b.evPct - a.evPct);
+
+  return { all, byMatch, safe, balanced, risky };
 }

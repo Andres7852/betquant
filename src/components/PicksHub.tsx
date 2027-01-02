@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Layers, Plus, ShieldCheck, Target, Zap } from 'lucide-react';
+import { Layers, ListChecks, Plus, Search, ShieldCheck, Target, Zap } from 'lucide-react';
 import type { MatchItem, ParlayLeg, SimResult } from '../types/sports';
 import { buildStatisticalPicks, type RecommendedPick } from '../engine/marketEval';
 import { fairOdds, formatEv, formatPct } from '../engine/probability';
@@ -20,27 +20,37 @@ interface PicksHubProps {
   onOpenMatch: (matchId: string) => void;
 }
 
-type TierKey = 'safe' | 'balanced' | 'risky';
+type TierKey = 'byMatch' | 'safe' | 'balanced' | 'risky';
 
 const TIER_META: Record<
   TierKey,
-  { title: string; subtitle: string; icon: typeof ShieldCheck; accent: string }
+  { short: string; title: string; subtitle: string; icon: typeof ShieldCheck; accent: string }
 > = {
+  byMatch: {
+    short: 'Todos los partidos',
+    title: 'Talón Completo — Mejor pick de CADA partido',
+    subtitle: 'Cubre el 100% de los partidos vigentes de hoy y próximos días con su mejor apuesta estadística.',
+    icon: ListChecks,
+    accent: 'var(--accent-text)',
+  },
   safe: {
+    short: 'Conservadora',
     title: 'Alta Probabilidad (Conservadora)',
-    subtitle: 'Selecciones ≥ 62% de probabilidad estadística para construir el talón base.',
+    subtitle: 'Todos los mercados y props con ≥ 62% de probabilidad estadística.',
     icon: ShieldCheck,
     accent: 'var(--success)',
   },
   balanced: {
+    short: 'Valor +EV',
     title: 'Valor Estadístico (+EV)',
-    subtitle: 'Mayor ventaja matemática frente a la cuota publicada (EV ≥ +2%).',
+    subtitle: 'Todas las selecciones con ventaja matemática frente a la cuota (EV ≥ +2%).',
     icon: Target,
     accent: 'var(--accent-text)',
   },
   risky: {
+    short: 'Riesgosa',
     title: 'Riesgosa con Potencial',
-    subtitle: 'Cuotas altas (≥ 2.10) con respaldo estadístico y mayor retorno potencial.',
+    subtitle: 'Todas las cuotas altas (≥ 2.05) con probabilidad ≥ 22% ordenadas por valor.',
     icon: Zap,
     accent: 'var(--warn)',
   },
@@ -54,44 +64,56 @@ export function PicksHub({
   onAddParlayLeg,
   onOpenMatch,
 }: PicksHubProps) {
-  const [tier, setTier] = useState<TierKey>('safe');
+  const [tier, setTier] = useState<TierKey>('byMatch');
+  const [query, setQuery] = useState('');
+  const [sportFilter, setSportFilter] = useState<'all' | 'football' | 'nba'>('all');
 
   const picks = useMemo(() => buildStatisticalPicks(enrichedMatches), [enrichedMatches]);
-  const currentList: RecommendedPick[] = picks[tier];
+
+  const currentList: RecommendedPick[] = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return picks[tier].filter((p) => {
+      if (sportFilter !== 'all' && p.sport !== sportFilter) return false;
+      if (q) {
+        const hay = `${p.matchLabel} ${p.leagueName} ${p.market} ${p.selection}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [picks, tier, query, sportFilter]);
+
   const meta = TIER_META[tier];
   const TierIcon = meta.icon;
 
   return (
-    <div>
+    <div className="picks-hub">
       <div className="page-header">
         <div>
-          <h1 className="page-title">Talón Estadístico Recomendado</h1>
+          <h1 className="page-title">Talón Estadístico Completo</h1>
           <p className="page-subtitle">
-            Ranking automático de apuestas basado en datos reales de ESPN + simulación Monte Carlo. Ninguna apuesta es 100% segura.
+            {enrichedMatches.length} partidos analizados · {picks.all.length} mercados evaluados en tiempo real. Ninguna apuesta es 100% segura.
           </p>
         </div>
+        <span className="badge badge-sport mono">
+          Kelly {kellyFraction === 1 ? 'Full' : `1/${Math.round(1 / kellyFraction)}`} · ${bankroll.toFixed(0)}
+        </span>
       </div>
 
-      <div className="metric-strip">
-        {(['safe', 'balanced', 'risky'] as TierKey[]).map((key) => {
+      <div className="metric-strip motion-stagger">
+        {(['byMatch', 'safe', 'balanced', 'risky'] as TierKey[]).map((key) => {
           const m = TIER_META[key];
           const Icon = m.icon;
           const active = tier === key;
           return (
             <button
               key={key}
-              className="metric-cell"
+              className={`metric-cell tier-tab ${active ? 'active' : ''}`}
               onClick={() => setTier(key)}
-              style={{
-                textAlign: 'left',
-                background: active ? 'var(--accent-dim)' : 'transparent',
-                borderBottom: active ? '2px solid var(--accent)' : '2px solid transparent',
-              }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: m.accent }}>
                 <Icon size={14} />
                 <span className="metric-label" style={{ color: active ? 'var(--fg)' : 'var(--fg-subtle)' }}>
-                  {key === 'safe' ? 'Conservadora' : key === 'balanced' ? 'Valor +EV' : 'Riesgosa'}
+                  {m.short}
                 </span>
               </div>
               <div className="metric-val">{picks[key].length}</div>
@@ -99,48 +121,97 @@ export function PicksHub({
             </button>
           );
         })}
-        <div className="metric-cell">
-          <div className="metric-label">Gestión sugerida</div>
-          <div className="metric-val accent">
-            {kellyFraction === 1 ? 'Full' : `1/${Math.round(1 / kellyFraction)}`}
-          </div>
-          <div className="metric-meta">Criterio de Kelly sobre ${bankroll.toFixed(0)}</div>
-        </div>
       </div>
 
-      <div className="panel" style={{ marginBottom: 14, display: 'flex', alignItems: 'center', gap: 10 }}>
+      <div className="search-row">
+        <div className="search-box">
+          <Search size={15} />
+          <input
+            className="input"
+            placeholder="Filtrar partido, liga, jugador o mercado (ej: córners, tarjetas, NBA)..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </div>
+        <button
+          className={`chip ${sportFilter === 'all' ? 'active' : ''}`}
+          onClick={() => setSportFilter('all')}
+        >
+          Todos
+        </button>
+        <button
+          className={`chip ${sportFilter === 'football' ? 'active' : ''}`}
+          onClick={() => setSportFilter('football')}
+        >
+          Fútbol
+        </button>
+        <button
+          className={`chip ${sportFilter === 'nba' ? 'active' : ''}`}
+          onClick={() => setSportFilter('nba')}
+        >
+          NBA
+        </button>
+      </div>
+
+      <div className="panel glass-panel" style={{ marginBottom: 14, display: 'flex', alignItems: 'center', gap: 10 }}>
         <TierIcon size={18} color={meta.accent} />
         <div>
-          <strong style={{ fontSize: 14 }}>{meta.title}</strong>
+          <strong style={{ fontSize: 14 }}>
+            {meta.title} ({currentList.length})
+          </strong>
           <div style={{ fontSize: 12, color: 'var(--fg-muted)' }}>{meta.subtitle}</div>
         </div>
       </div>
 
       {currentList.length === 0 ? (
         <div className="panel" style={{ textAlign: 'center', padding: 28, color: 'var(--fg-muted)' }}>
-          No hay picks que cumplan este filtro con los partidos vigentes de hoy. Prueba otra categoría o actualiza datos.
+          Sin picks para ese filtro. Prueba cambiar de categoría o limpiar la búsqueda.
         </div>
       ) : (
-        <div className="ledger-wrap">
+        <div className="ledger-wrap glass-panel">
           <div className="ledger-head">
-            <div>Liga</div>
+            <div>Liga / Nivel</div>
             <div>Partido / Pick para talón</div>
             <div>Prob. Modelo</div>
             <div>Cuota / Justa</div>
             <div>Base Estadística</div>
             <div style={{ textAlign: 'right' }}>Acción</div>
           </div>
-          {currentList.map((p) => {
+          {currentList.map((p, idx) => {
             const stake = Math.max(5, Math.round((bankroll * (p.kellyPct || 1)) / 100));
             const badgeClass =
               p.evPct >= 3 ? 'badge-ev-pos' : p.evPct >= -1.5 ? 'badge-ev-neu' : 'badge-ev-neg';
+            const tierColor =
+              p.tier === 'safe'
+                ? 'var(--success)'
+                : p.tier === 'balanced'
+                ? 'var(--accent)'
+                : 'var(--warn)';
+            const tierLabel =
+              p.tier === 'safe' ? 'Segura' : p.tier === 'balanced' ? '+EV' : 'Riesgosa';
+
             return (
-              <div className="ledger-row" key={p.id}>
+              <div
+                className="ledger-row row-animate"
+                key={`${tier}-${p.id}`}
+                style={{ animationDelay: `${Math.min(idx * 22, 320)}ms` }}
+              >
                 <div className="ledger-time">
                   <span className="badge badge-sport">{p.leagueName}</span>
-                  <span className={`badge ${badgeClass}`} style={{ marginTop: 3 }}>
-                    {formatEv(p.evPct)}
-                  </span>
+                  <div style={{ display: 'flex', gap: 4, marginTop: 3, flexWrap: 'wrap' }}>
+                    <span
+                      className="badge"
+                      style={{
+                        color: tierColor,
+                        border: `1px solid ${tierColor}`,
+                        background: 'transparent',
+                        fontSize: 10,
+                      }}
+                    >
+                      {tierLabel}
+                    </span>
+                    <span className={`badge ${badgeClass}`}>{formatEv(p.evPct)}</span>
+                  </div>
                 </div>
 
                 <button
@@ -164,15 +235,10 @@ export function PicksHub({
                   </div>
                   <div className="prob-bar">
                     <div
-                      className="prob-seg-home"
+                      className="prob-seg-home bar-grow"
                       style={{
                         width: `${Math.min(100, p.modelProb * 100)}%`,
-                        background:
-                          tier === 'safe'
-                            ? 'var(--success)'
-                            : tier === 'balanced'
-                            ? 'var(--accent)'
-                            : 'var(--warn)',
+                        background: tierColor,
                       }}
                     />
                   </div>

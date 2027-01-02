@@ -3,7 +3,7 @@
 ## Visual Direction
 **Institutional Sports-Quant Terminal** (inspired by Pinnacle / Bloomberg / Linear dark, plus modern web references from `https://lovable.dev/es/templates/websites`). Zero generic AI SaaS clichés: no radial background glows, no gradient buttons, no box-shadow halos, and no repetitive 4-box floating KPI cards.
 
-> **Template Reference Saved:** `https://lovable.dev/es/templates/websites` — consult for layout inspiration on future web apps and adapt into this repo's clean flat design tokens.
+> **Template Reference Saved:** `https://lovable.dev/es/templates/websites` (including `paymark-template` for subtle frosted-glass surfaces, ambient lighting, and staggered micro-interactions) — consult for layout inspiration on future web apps and adapt into this repo's clean design tokens.
 
 ## Color Roles (Flat Slate Gray + Cobalt Blue)
 - Canvas: `#0c111b` (solid flat slate-navy)

@@ -795,3 +795,140 @@ table.data-table tbody tr:hover td { background: var(--surface-raised); }
   }
   .bottom-nav-btn.active { color: var(--accent-text); }
 }
+
+/* --- Paymark-Inspired Motion & Glassmorphism Refinement --- */
+@keyframes rowReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes auraDrift {
+  0%, 100% {
+    opacity: 0.72;
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(10px) scale(1.03);
+  }
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: -180px;
+  left: 50%;
+  width: 960px;
+  height: 440px;
+  margin-left: -480px;
+  background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.14) 0%, rgba(14, 165, 233, 0.05) 45%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+  animation: auraDrift 11s ease-in-out infinite;
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar {
+  background: rgba(17, 24, 39, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-panel,
+.metric-strip,
+.kpi-grid,
+.ledger-wrap {
+  background: rgba(17, 24, 39, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.row-animate {
+  animation: rowReveal 0.34s var(--ease) both;
+}
+
+.ledger-row {
+  transition: background 0.16s var(--ease), transform 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+
+.ledger-row:hover {
+  transform: translateX(2px);
+  background: rgba(30, 41, 59, 0.72);
+}
+
+.bar-grow {
+  transform-origin: left center;
+  animation: barGrow 0.65s var(--ease) both;
+}
+
+.tier-tab {
+  text-align: left;
+  background: transparent;
+  border-bottom: 2px solid transparent;
+  transition: background 0.18s var(--ease), border-color 0.18s var(--ease), transform 0.16s var(--ease);
+}
+
+.tier-tab:hover {
+  background: rgba(30, 41, 59, 0.5);
+  transform: translateY(-1px);
+}
+
+.tier-tab.active {
+  background: var(--accent-dim);
+  border-bottom-color: var(--accent);
+}
+
+.btn-primary,
+.btn-ghost,
+.chip {
+  transition: transform 0.16s var(--ease), background 0.16s var(--ease), border-color 0.16s var(--ease), color 0.16s var(--ease);
+}
+
+.btn-primary:hover,
+.chip:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary:active,
+.btn-ghost:active,
+.chip:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.motion-stagger > *:nth-child(1) { animation: rowReveal 0.28s var(--ease) 0ms both; }
+.motion-stagger > *:nth-child(2) { animation: rowReveal 0.28s var(--ease) 55ms both; }
+.motion-stagger > *:nth-child(3) { animation: rowReveal 0.28s var(--ease) 110ms both; }
+.motion-stagger > *:nth-child(4) { animation: rowReveal 0.28s var(--ease) 165ms both; }
+
+.parlay-fab {
+  transition: transform 0.18s var(--ease), background 0.18s var(--ease);
+}
+
+.parlay-fab:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none !important;
+  }
+}
