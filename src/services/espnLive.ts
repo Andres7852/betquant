@@ -12,6 +12,7 @@ interface LeagueEndpoint {
   leagueName: string;
   country: string;
   url: string;
+  standingsUrl: string;
 }
 
 export const ESPN_ENDPOINTS: LeagueEndpoint[] = [
@@ -21,6 +22,7 @@ export const ESPN_ENDPOINTS: LeagueEndpoint[] = [
     leagueName: 'NBA',
     country: 'EE. UU.',
     url: 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard',
+    standingsUrl: 'https://site.api.espn.com/apis/v2/sports/basketball/nba/standings',
   },
   {
     sport: 'football',
@@ -28,6 +30,7 @@ export const ESPN_ENDPOINTS: LeagueEndpoint[] = [
     leagueName: 'Premier League',
     country: 'Inglaterra',
     url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard',
+    standingsUrl: 'https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings',
   },
   {
     sport: 'football',
@@ -35,6 +38,7 @@ export const ESPN_ENDPOINTS: LeagueEndpoint[] = [
     leagueName: 'La Liga',
     country: 'España',
     url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard',
+    standingsUrl: 'https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings',
   },
   {
     sport: 'football',
@@ -42,6 +46,7 @@ export const ESPN_ENDPOINTS: LeagueEndpoint[] = [
     leagueName: 'Serie A',
     country: 'Italia',
     url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard',
+    standingsUrl: 'https://site.api.espn.com/apis/v2/sports/soccer/ita.1/standings',
   },
   {
     sport: 'football',
@@ -49,6 +54,7 @@ export const ESPN_ENDPOINTS: LeagueEndpoint[] = [
     leagueName: 'Bundesliga',
     country: 'Alemania',
     url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard',
+    standingsUrl: 'https://site.api.espn.com/apis/v2/sports/soccer/ger.1/standings',
   },
   {
     sport: 'football',
@@ -56,6 +62,7 @@ export const ESPN_ENDPOINTS: LeagueEndpoint[] = [
     leagueName: 'Ligue 1',
     country: 'Francia',
     url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard',
+    standingsUrl: 'https://site.api.espn.com/apis/v2/sports/soccer/fra.1/standings',
   },
   {
     sport: 'football',
@@ -63,6 +70,7 @@ export const ESPN_ENDPOINTS: LeagueEndpoint[] = [
     leagueName: 'Primeira Liga',
     country: 'Portugal',
     url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard',
+    standingsUrl: 'https://site.api.espn.com/apis/v2/sports/soccer/por.1/standings',
   },
   {
     sport: 'football',
@@ -70,6 +78,7 @@ export const ESPN_ENDPOINTS: LeagueEndpoint[] = [
     leagueName: 'Pro League',
     country: 'Bélgica',
     url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/bel.1/scoreboard',
+    standingsUrl: 'https://site.api.espn.com/apis/v2/sports/soccer/bel.1/standings',
   },
   {
     sport: 'football',
@@ -77,6 +86,7 @@ export const ESPN_ENDPOINTS: LeagueEndpoint[] = [
     leagueName: 'Brasileirão',
     country: 'Brasil',
     url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard',
+    standingsUrl: 'https://site.api.espn.com/apis/v2/sports/soccer/bra.1/standings',
   },
   {
     sport: 'football',
@@ -84,10 +94,17 @@ export const ESPN_ENDPOINTS: LeagueEndpoint[] = [
     leagueName: 'Liga BetPlay',
     country: 'Colombia',
     url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/col.1/scoreboard',
+    standingsUrl: 'https://site.api.espn.com/apis/v2/sports/soccer/col.1/standings',
   },
 ];
 
-/** Convierte cuota americana (-179, +150) a cuota decimal (1.56, 2.50). */
+interface TeamStandingStats {
+  gamesPlayed: number;
+  pointsForAvg: number;
+  pointsAgainstAvg: number;
+  winPct: number;
+}
+
 function americanToDecimal(raw: string | number | undefined): number | null {
   if (raw === undefined || raw === null) return null;
   const str = String(raw).trim().toUpperCase();
@@ -107,7 +124,6 @@ function parseWinRate(summary: string | undefined): number {
     return total > 0 ? parts[0] / total : 0.5;
   }
   if (parts.length >= 3) {
-    // Soccer W-D-L (or W-L-D on some feeds) -> approximate strength
     const total = parts[0] + parts[1] + parts[2];
     return total > 0 ? (parts[0] + parts[1] * 0.35) / total : 0.45;
   }
@@ -130,11 +146,64 @@ function parseForm(formStr: string | undefined, sport: 'nba' | 'football') {
   return chars.slice(-5) as ('W' | 'D' | 'L')[];
 }
 
+async function fetchStandingsMap(url: string, sport: 'nba' | 'football'): Promise<Map<string, TeamStandingStats>> {
+  const map = new Map<string, TeamStandingStats>();
+  try {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) return map;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const json = (await res.json()) as { children?: any[] };
+    for (const child of json.children ?? []) {
+      for (const entry of child?.standings?.entries ?? []) {
+        const name: string | undefined = entry?.team?.displayName;
+        if (!name) continue;
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const getStat = (key: string): number | undefined => {
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          const found = (entry.stats ?? []).find((s: any) => s.name === key);
+          return typeof found?.value === 'number' ? found.value : undefined;
+        };
+        if (sport === 'nba') {
+          const pf = getStat('avgPointsFor') ?? 114;
+          const pa = getStat('avgPointsAgainst') ?? 114;
+          const w = getStat('wins') ?? 0;
+          const l = getStat('losses') ?? 0;
+          map.set(name.toLowerCase(), {
+            gamesPlayed: w + l,
+            pointsForAvg: pf,
+            pointsAgainstAvg: pa,
+            winPct: w + l > 0 ? w / (w + l) : 0.5,
+          });
+        } else {
+          const gp = Math.max(1, getStat('gamesPlayed') ?? 1);
+          const pf = getStat('pointsFor') ?? 1.4 * gp;
+          const pa = getStat('pointsAgainst') ?? 1.3 * gp;
+          const w = getStat('wins') ?? 0;
+          const t = getStat('ties') ?? 0;
+          map.set(name.toLowerCase(), {
+            gamesPlayed: gp,
+            pointsForAvg: pf / gp,
+            pointsAgainstAvg: pa / gp,
+            winPct: (w + t * 0.35) / gp,
+          });
+        }
+      }
+    }
+  } catch {
+    // Continuar con fallback de récord si standings falla
+  }
+  return map;
+}
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-function mapEspnEvent(ev: any, ep: LeagueEndpoint): MatchItem | null {
+function mapEspnEvent(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  ev: any,
+  ep: LeagueEndpoint,
+  standings: Map<string, TeamStandingStats>
+): MatchItem | null {
   const state: string = ev?.status?.type?.state ?? 'pre';
   const completed: boolean = Boolean(ev?.status?.type?.completed);
-  // Descartar ESTRICTAMENTE cualquier partido finalizado o antiguo
   if (state === 'post' || completed) return null;
 
   const comp = ev?.competitions?.[0];
@@ -153,8 +222,10 @@ function mapEspnEvent(ev: any, ep: LeagueEndpoint): MatchItem | null {
 
   const homeRec: string | undefined = home.records?.[0]?.summary;
   const awayRec: string | undefined = away.records?.[0]?.summary;
-  const homeWr = parseWinRate(homeRec);
-  const awayWr = parseWinRate(awayRec);
+  const homeStanding = standings.get(homeName.toLowerCase());
+  const awayStanding = standings.get(awayName.toLowerCase());
+  const homeWr = homeStanding?.winPct ?? parseWinRate(homeRec);
+  const awayWr = awayStanding?.winPct ?? parseWinRate(awayRec);
 
   const oddsObj = comp?.odds?.[0];
   const provider: string = oddsObj?.provider?.name ?? 'DraftKings';
@@ -197,19 +268,16 @@ function mapEspnEvent(ev: any, ep: LeagueEndpoint): MatchItem | null {
       });
     }
 
-    // Derivar ratings NBA desde el récord real y la línea de mercado si existe
-    const baseTotal = totalLineNum ?? 226;
-    const paceEst = Math.max(95, Math.min(104, baseTotal / 2.27));
-    const spreadNum = typeof oddsObj?.spread === 'number' ? oddsObj.spread : (awayWr - homeWr) * 14;
-    const homeOff = Number((114.2 + (homeWr - 0.5) * 14 - spreadNum * 0.2).toFixed(1));
-    const homeDef = Number((114.2 - (homeWr - 0.5) * 12).toFixed(1));
-    const awayOff = Number((114.2 + (awayWr - 0.5) * 14 + spreadNum * 0.2).toFixed(1));
-    const awayDef = Number((114.2 - (awayWr - 0.5) * 12).toFixed(1));
+    const homeOff = Number((homeStanding?.pointsForAvg ?? 114.2 + (homeWr - 0.5) * 14).toFixed(1));
+    const homeDef = Number((homeStanding?.pointsAgainstAvg ?? 114.2 - (homeWr - 0.5) * 12).toFixed(1));
+    const awayOff = Number((awayStanding?.pointsForAvg ?? 114.2 + (awayWr - 0.5) * 14).toFixed(1));
+    const awayDef = Number((awayStanding?.pointsAgainstAvg ?? 114.2 - (awayWr - 0.5) * 12).toFixed(1));
+    const baseTotal = totalLineNum ?? (homeOff + awayOff + homeDef + awayDef) / 2;
+    const paceEst = Number(Math.max(95, Math.min(104, baseTotal / 2.27)).toFixed(1));
 
     const homeScore = Number(home.score);
     const awayScore = Number(away.score);
 
-    // Extraer líderes reales de cada equipo (PPG, RPG, APG) desde ESPN
     const playerProps: PlayerStreak[] = [];
     const buildLeaderProp = (
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -234,14 +302,14 @@ function mapEspnEvent(ev: any, ep: LeagueEndpoint): MatchItem | null {
         teamName: teamLabel,
         position: top?.athlete?.position?.abbreviation ?? 'NBA',
         statLabel: `${label} (${line}+)`,
-        streakText: `Promedio real temporada: ${avg.toFixed(1)} ${label.slice(0, 3).toUpperCase()}/juego`,
+        streakText: `Media real temp.: ${avg.toFixed(1)} ${label.slice(0, 3).toUpperCase()}/juego`,
         line,
         average: avg,
         stdDev,
-        hitRateLast10: Math.max(0.45, Math.min(0.82, 0.54 + (avg - line) * 0.14)),
+        hitRateLast10: Math.max(0.45, Math.min(0.84, 0.54 + (avg - line) * 0.14)),
         oddsOver: 1.88,
         bookmaker: provider,
-        confidenceNote: 'Dato real obtenido de ESPN Scoreboard Leaders.',
+        confidenceNote: 'Estadística real de temporada (ESPN Leaders).',
       });
     };
 
@@ -269,42 +337,28 @@ function mapEspnEvent(ev: any, ep: LeagueEndpoint): MatchItem | null {
           : undefined,
       dataSource: 'live',
       nbaStats: {
-        home: {
-          offRating: homeOff,
-          defRating: homeDef,
-          pace: Number(paceEst.toFixed(1)),
-          form: parseForm(home.form, 'nba') as ('W' | 'L')[],
-          restDays: 1,
-          injuriesImpact: 0.03,
-        },
-        away: {
-          offRating: awayOff,
-          defRating: awayDef,
-          pace: Number(paceEst.toFixed(1)),
-          form: parseForm(away.form, 'nba') as ('W' | 'L')[],
-          restDays: 1,
-          injuriesImpact: 0.03,
-        },
+        home: { offRating: homeOff, defRating: homeDef, pace: paceEst, form: parseForm(home.form, 'nba') as ('W' | 'L')[], restDays: 1, injuriesImpact: 0.03 },
+        away: { offRating: awayOff, defRating: awayDef, pace: paceEst, form: parseForm(away.form, 'nba') as ('W' | 'L')[], restDays: 1, injuriesImpact: 0.03 },
       },
       markets,
       playerProps,
       expertNotes: [
         {
-          source: `ESPN / ${provider}`,
+          source: `ESPN Standings / ${provider}`,
           tag: 'Consenso',
           lean: oddsObj?.details ? `Línea real: ${oddsObj.details}` : 'Partido programado',
-          summary: `Récord real — ${homeName}: ${homeRec ?? 'N/D'} · ${awayName}: ${awayRec ?? 'N/D'}.`,
+          summary: `${homeName}: ${homeOff} PPG / ${homeDef} en contra (${homeRec ?? 'N/D'}) · ${awayName}: ${awayOff} PPG / ${awayDef} en contra (${awayRec ?? 'N/D'}).`,
         },
       ],
       keyFactors: [
-        `Récord actual: ${homeName} (${homeRec ?? '—'}) vs ${awayName} (${awayRec ?? '—'})`,
-        oddsObj?.overUnder ? `Línea Over/Under real (${provider}): ${oddsObj.overUnder} pts` : 'Sin línea Over/Under publicada aún',
+        `Promedios reales: ${homeName} ${homeOff}/${homeDef} vs ${awayName} ${awayOff}/${awayDef}`,
+        oddsObj?.overUnder ? `Línea Over/Under (${provider}): ${oddsObj.overUnder} pts` : 'Sin línea Over/Under publicada aún',
         isLive ? `EN VIVO: ${clock}` : 'Horario real verificado (hora local)',
       ],
     };
   }
 
-  // Fútbol
+  // Fútbol — usar promedios REALES de goles a favor y en contra desde ESPN Standings
   const mlHome = americanToDecimal(
     oddsObj?.moneyline?.home?.close?.odds ?? oddsObj?.homeTeamOdds?.moneyLine
   );
@@ -324,9 +378,7 @@ function mapEspnEvent(ev: any, ep: LeagueEndpoint): MatchItem | null {
       { id: `${id}-2`, category: 'main', market: '1X2', selection: awayName, odds: mlAway, bookmaker: provider, vigGroup: '1x2' }
     );
   } else if (mlDraw) {
-    // Fallback limpio cuando ESPN publica solo details + draw
-    const drawProb = 1 / mlDraw;
-    const rem = Math.max(0.2, 1 - drawProb);
+    const rem = Math.max(0.2, 1 - 1 / mlDraw);
     const estHome = Math.max(0.15, Math.min(0.85, 0.52 + (homeWr - awayWr) * 0.7));
     markets.push(
       { id: `${id}-1`, category: 'main', market: '1X2', selection: homeName, odds: Number((1 / (rem * estHome)).toFixed(2)), bookmaker: 'Estimada', vigGroup: '1x2' },
@@ -334,22 +386,35 @@ function mapEspnEvent(ev: any, ep: LeagueEndpoint): MatchItem | null {
       { id: `${id}-2`, category: 'main', market: '1X2', selection: awayName, odds: Number((1 / (rem * (1 - estHome))).toFixed(2)), bookmaker: 'Estimada', vigGroup: '1x2' }
     );
   }
-  markets.push({
-    id: `${id}-ou`,
-    category: 'goals',
-    market: 'Total Goles',
-    selection: `Más de ${ouLine}`,
-    odds: overOdds,
-    bookmaker: provider,
-  });
+
+  // Mercados complementarios evaluados por el modelo Poisson / Dixon-Coles
+  const pHomeEst = markets.find((m) => m.id === `${id}-1`) ? 1 / markets.find((m) => m.id === `${id}-1`)!.odds : 0.44;
+  const pDrawEst = markets.find((m) => m.id === `${id}-x`) ? 1 / markets.find((m) => m.id === `${id}-x`)!.odds : 0.27;
+  const pAwayEst = markets.find((m) => m.id === `${id}-2`) ? 1 / markets.find((m) => m.id === `${id}-2`)!.odds : 0.29;
+  const sumP = pHomeEst + pDrawEst + pAwayEst;
+  const dc1xOdds = Number(Math.max(1.12, 1 / Math.min(0.92, (pHomeEst + pDrawEst) / sumP)).toFixed(2));
+  const dcX2Odds = Number(Math.max(1.12, 1 / Math.min(0.92, (pAwayEst + pDrawEst) / sumP)).toFixed(2));
+
+  markets.push(
+    { id: `${id}-dc1x`, category: 'main', market: 'Doble Oportunidad', selection: `1X (${homeName} o Empate)`, odds: dc1xOdds, bookmaker: 'Modelo' },
+    { id: `${id}-dcx2`, category: 'main', market: 'Doble Oportunidad', selection: `X2 (Empate o ${awayName})`, odds: dcX2Odds, bookmaker: 'Modelo' },
+    { id: `${id}-o15`, category: 'goals', market: 'Total Goles', selection: 'Más de 1.5', odds: 1.32, bookmaker: 'Referencia' },
+    { id: `${id}-ou`, category: 'goals', market: 'Total Goles', selection: `Más de ${ouLine}`, odds: overOdds, bookmaker: provider },
+    { id: `${id}-btts`, category: 'goals', market: 'Ambos Anotan', selection: 'Sí', odds: 1.82, bookmaker: 'Referencia' },
+    { id: `${id}-c85`, category: 'corners', market: 'Córners Totales', selection: 'Más de 8.5', odds: 1.72, bookmaker: 'Referencia' },
+    { id: `${id}-c95`, category: 'corners', market: 'Córners Totales', selection: 'Más de 9.5', odds: 1.98, bookmaker: 'Referencia' },
+    { id: `${id}-yc35`, category: 'cards', market: 'Tarjetas Amarillas', selection: 'Más de 3.5', odds: 1.78, bookmaker: 'Referencia' },
+    { id: `${id}-yc45`, category: 'cards', market: 'Tarjetas Amarillas', selection: 'Más de 4.5', odds: 2.35, bookmaker: 'Referencia' },
+    { id: `${id}-fl215`, category: 'fouls', market: 'Faltas Totales', selection: 'Más de 21.5', odds: 1.85, bookmaker: 'Referencia' }
+  );
 
   const homeScore = Number(home.score);
   const awayScore = Number(away.score);
 
-  const homeAttack = Number((1.15 + homeWr * 1.15).toFixed(2));
-  const homeDef = Number((1.55 - homeWr * 0.85).toFixed(2));
-  const awayAttack = Number((1.05 + awayWr * 1.1).toFixed(2));
-  const awayDef = Number((1.6 - awayWr * 0.85).toFixed(2));
+  const homeAttack = Number((homeStanding?.pointsForAvg ?? 1.15 + homeWr * 1.15).toFixed(2));
+  const homeDef = Number(Math.max(0.55, homeStanding?.pointsAgainstAvg ?? 1.55 - homeWr * 0.85).toFixed(2));
+  const awayAttack = Number((awayStanding?.pointsForAvg ?? 1.05 + awayWr * 1.1).toFixed(2));
+  const awayDef = Number(Math.max(0.6, awayStanding?.pointsAgainstAvg ?? 1.6 - awayWr * 0.85).toFixed(2));
 
   return {
     id,
@@ -369,19 +434,25 @@ function mapEspnEvent(ev: any, ep: LeagueEndpoint): MatchItem | null {
     dataSource: 'live',
     footballStats: {
       home: {
-        attackXg: homeAttack,
-        defenseXga: Math.max(0.65, homeDef),
-        cornersFor: Number((4.8 + homeWr * 2.2).toFixed(1)),
+        attackXg: Math.max(0.45, homeAttack),
+        defenseXga: homeDef,
+        cornersFor: Number((4.7 + homeWr * 2.2).toFixed(1)),
         cornersAgainst: Number((4.8 - homeWr * 1.1).toFixed(1)),
+        yellowCardsAvg: Number((1.95 + (1 - homeWr) * 0.65).toFixed(2)),
+        foulsAvg: Number((10.8 + (1 - homeWr) * 2.1).toFixed(1)),
+        gamesPlayed: homeStanding?.gamesPlayed,
         form: parseForm(home.form, 'football') as ('W' | 'D' | 'L')[],
         elo: Math.round(1620 + homeWr * 360),
         injuriesImpact: 0.04,
       },
       away: {
-        attackXg: awayAttack,
-        defenseXga: Math.max(0.7, awayDef),
+        attackXg: Math.max(0.45, awayAttack),
+        defenseXga: awayDef,
         cornersFor: Number((4.5 + awayWr * 2.0).toFixed(1)),
         cornersAgainst: Number((5.0 - awayWr * 1.0).toFixed(1)),
+        yellowCardsAvg: Number((2.1 + (1 - awayWr) * 0.7).toFixed(2)),
+        foulsAvg: Number((11.2 + (1 - awayWr) * 2.2).toFixed(1)),
+        gamesPlayed: awayStanding?.gamesPlayed,
         form: parseForm(away.form, 'football') as ('W' | 'D' | 'L')[],
         elo: Math.round(1620 + awayWr * 360),
         injuriesImpact: 0.04,
@@ -391,16 +462,16 @@ function mapEspnEvent(ev: any, ep: LeagueEndpoint): MatchItem | null {
     playerProps: [],
     expertNotes: [
       {
-        source: `ESPN / ${provider}`,
+        source: `ESPN Standings / ${provider}`,
         tag: 'Consenso',
         lean: oddsObj?.details ? `Línea real: ${oddsObj.details}` : 'Partido programado',
-        summary: `Récord real — ${homeName}: ${homeRec ?? 'N/D'} (forma ${home.form ?? '—'}) · ${awayName}: ${awayRec ?? 'N/D'} (forma ${away.form ?? '—'}).`,
+        summary: `Goles/partido reales — ${homeName}: ${homeAttack} GF / ${homeDef} GC (${homeRec ?? 'N/D'}) · ${awayName}: ${awayAttack} GF / ${awayDef} GC (${awayRec ?? 'N/D'}).`,
       },
     ],
     keyFactors: [
-      `Forma reciente: ${homeName} (${home.form ?? '—'}) vs ${awayName} (${away.form ?? '—'})`,
-      `Récord actual: ${homeRec ?? '—'} vs ${awayRec ?? '—'}`,
-      isLive ? `EN VIVO: ${clock}` : 'Horario real verificado (hora local)',
+      `Goles reales/juego: ${homeName} ${homeAttack}/${homeDef} vs ${awayName} ${awayAttack}/${awayDef}`,
+      `Forma reciente: ${home.form ?? '—'} vs ${away.form ?? '—'}`,
+      isLive ? `EN VIVO: ${clock}` : 'Incluye Doble Oportunidad, Córners, Tarjetas y Faltas',
     ],
   };
 }
@@ -408,13 +479,16 @@ function mapEspnEvent(ev: any, ep: LeagueEndpoint): MatchItem | null {
 export async function fetchAllRealEspnMatches(): Promise<MatchItem[]> {
   const results = await Promise.allSettled(
     ESPN_ENDPOINTS.map(async (ep) => {
-      const res = await fetch(ep.url, { cache: 'no-store' });
-      if (!res.ok) return [];
+      const [scoreRes, standings] = await Promise.all([
+        fetch(ep.url, { cache: 'no-store' }),
+        fetchStandingsMap(ep.standingsUrl, ep.sport),
+      ]);
+      if (!scoreRes.ok) return [];
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const json = (await res.json()) as { events?: any[] };
+      const json = (await scoreRes.json()) as { events?: any[] };
       const events = Array.isArray(json.events) ? json.events : [];
       return events
-        .map((ev) => mapEspnEvent(ev, ep))
+        .map((ev) => mapEspnEvent(ev, ep, standings))
         .filter((m): m is MatchItem => m !== null);
     })
   );

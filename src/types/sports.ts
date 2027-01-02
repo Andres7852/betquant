@@ -15,7 +15,7 @@ export type LeagueId = FootballLeagueId | 'nba';
 
 export type ScenarioMode = 'normal' | 'ideal' | 'adverse';
 
-export type MarketCategory = 'main' | 'goals' | 'corners' | 'handicap' | 'props';
+export type MarketCategory = 'main' | 'goals' | 'corners' | 'cards' | 'fouls' | 'handicap' | 'props';
 
 export interface SimulationOverrides {
   homeAttackMult: number; // 0.7..1.35
@@ -71,6 +71,9 @@ export interface FootballTeamStats {
   defenseXga: number;
   cornersFor: number;
   cornersAgainst: number;
+  yellowCardsAvg?: number;
+  foulsAvg?: number;
+  gamesPlayed?: number;
   form: ('W' | 'D' | 'L')[];
   elo: number;
   injuriesImpact: number;
@@ -138,6 +141,15 @@ export interface FootballSimResult {
   avgTotalCorners: number;
   over85Corners: number;
   over95Corners: number;
+  avgTotalCards: number;
+  over35Cards: number;
+  over45Cards: number;
+  avgTotalFouls: number;
+  over215Fouls: number;
+  doubleChance1X: number;
+  doubleChanceX2: number;
+  dnbHome: number;
+  dnbAway: number;
   homeMinus15: number;
   awayPlus15: number;
   topScores: ScoreBucket[];

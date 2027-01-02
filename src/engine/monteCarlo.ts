@@ -59,7 +59,13 @@ export function getFootballLambdas(
   match: MatchItem,
   scenario: ScenarioMode,
   overrides: SimulationOverrides = DEFAULT_OVERRIDES
-): { lambdaHome: number; lambdaAway: number; lambdaCorners: number } {
+): {
+  lambdaHome: number;
+  lambdaAway: number;
+  lambdaCorners: number;
+  lambdaCards: number;
+  lambdaFouls: number;
+} {
   const stats = match.footballStats!;
   const homeAdvantage = 1.12 * overrides.homeEdgeMult;
   const eloDiff = stats.home.elo - stats.away.elo;
@@ -86,6 +92,14 @@ export function getFootballLambdas(
       (stats.away.cornersFor + stats.home.cornersAgainst) / 2) *
     overrides.tempoMult;
 
+  let baseCards =
+    ((stats.home.yellowCardsAvg ?? 2.15) + (stats.away.yellowCardsAvg ?? 2.25)) *
+    (scenario === 'adverse' ? 1.18 : scenario === 'ideal' ? 0.92 : 1);
+
+  let baseFouls =
+    ((stats.home.foulsAvg ?? 11.4) + (stats.away.foulsAvg ?? 11.8)) *
+    (scenario === 'adverse' ? 1.12 : scenario === 'ideal' ? 0.94 : 1);
+
   if (scenario === 'ideal') {
     baseHome *= 1.14;
     baseAway *= 1.1;
@@ -100,6 +114,8 @@ export function getFootballLambdas(
     lambdaHome: Math.max(0.3, Math.min(4.6, baseHome)),
     lambdaAway: Math.max(0.25, Math.min(4.2, baseAway)),
     lambdaCorners: Math.max(4.0, Math.min(18.0, baseCorners)),
+    lambdaCards: Math.max(1.8, Math.min(9.5, baseCards)),
+    lambdaFouls: Math.max(12, Math.min(38, baseFouls)),
   };
 }
 
@@ -134,7 +150,7 @@ export function simulateFootballMatch(
   seedOffset = 0,
   overrides: SimulationOverrides = DEFAULT_OVERRIDES
 ): FootballSimResult {
-  const { lambdaHome, lambdaAway, lambdaCorners } = getFootballLambdas(
+  const { lambdaHome, lambdaAway, lambdaCorners, lambdaCards, lambdaFouls } = getFootballLambdas(
     match,
     scenario,
     overrides
@@ -153,6 +169,11 @@ export function simulateFootballMatch(
   let sumCorners = 0;
   let over85Corners = 0;
   let over95Corners = 0;
+  let sumCards = 0;
+  let over35Cards = 0;
+  let over45Cards = 0;
+  let sumFouls = 0;
+  let over215Fouls = 0;
   let homeMinus15 = 0;
   let awayPlus15 = 0;
 
@@ -163,10 +184,14 @@ export function simulateFootballMatch(
     const h = samplePoisson(lambdaHome, rand);
     const a = samplePoisson(lambdaAway, rand);
     const c = samplePoisson(lambdaCorners, rand);
+    const yc = samplePoisson(lambdaCards, rand);
+    const fl = samplePoisson(lambdaFouls, rand);
 
     sumHome += h;
     sumAway += a;
     sumCorners += c;
+    sumCards += yc;
+    sumFouls += fl;
 
     if (h > a) homeWin++;
     else if (h === a) draw++;
@@ -180,6 +205,9 @@ export function simulateFootballMatch(
 
     if (c >= 9) over85Corners++;
     if (c >= 10) over95Corners++;
+    if (yc >= 4) over35Cards++;
+    if (yc >= 5) over45Cards++;
+    if (fl >= 22) over215Fouls++;
 
     if (h - a >= 2) homeMinus15++;
     if (a - h > -2) awayPlus15++;
@@ -206,6 +234,7 @@ export function simulateFootballMatch(
     return { label, count, probability: count / runs };
   });
 
+  const decisive = Math.max(1, homeWin + awayWin);
   return {
     sport: 'football',
     runs,
@@ -222,6 +251,15 @@ export function simulateFootballMatch(
     avgTotalCorners: sumCorners / runs,
     over85Corners: over85Corners / runs,
     over95Corners: over95Corners / runs,
+    avgTotalCards: sumCards / runs,
+    over35Cards: over35Cards / runs,
+    over45Cards: over45Cards / runs,
+    avgTotalFouls: sumFouls / runs,
+    over215Fouls: over215Fouls / runs,
+    doubleChance1X: (homeWin + draw) / runs,
+    doubleChanceX2: (awayWin + draw) / runs,
+    dnbHome: homeWin / decisive,
+    dnbAway: awayWin / decisive,
     homeMinus15: homeMinus15 / runs,
     awayPlus15: awayPlus15 / runs,
     topScores,

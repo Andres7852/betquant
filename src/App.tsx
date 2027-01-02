@@ -8,6 +8,7 @@ import {
   RefreshCw,
   Search,
   Settings,
+  ShieldCheck,
   Wallet,
 } from 'lucide-react';
 import type {
@@ -38,8 +39,9 @@ import { BankrollView } from './components/BankrollView';
 import { SettingsView } from './components/SettingsView';
 import { ParlayDrawer } from './components/ParlayDrawer';
 import { CustomMatchModal } from './components/CustomMatchModal';
+import { PicksHub } from './components/PicksHub';
 
-type NavTab = 'dashboard' | 'simulator' | 'props' | 'bankroll' | 'settings';
+type NavTab = 'dashboard' | 'picks' | 'simulator' | 'props' | 'bankroll' | 'settings';
 
 const BANKROLL_STORAGE = 'betquant_bankroll_v1';
 const KELLY_STORAGE = 'betquant_kelly_v1';
@@ -226,6 +228,7 @@ export default function App() {
 
   const navItems: { id: NavTab; label: string; short: string; icon: typeof LayoutDashboard }[] = [
     { id: 'dashboard', label: 'Partidos & Valor', short: 'Inicio', icon: LayoutDashboard },
+    { id: 'picks', label: 'Picks / Talón', short: 'Picks', icon: ShieldCheck },
     { id: 'simulator', label: 'Simulador', short: 'Simular', icon: Dices },
     { id: 'props', label: 'Rachas & Props', short: 'Props', icon: Flame },
     { id: 'bankroll', label: 'Banca (Kelly)', short: 'Banca', icon: Wallet },
@@ -480,6 +483,17 @@ export default function App() {
               </div>
             )}
           </div>
+        )}
+
+        {tab === 'picks' && (
+          <PicksHub
+            enrichedMatches={enrichedMatches}
+            bankroll={bankroll}
+            kellyFraction={kellyFraction}
+            onAddBet={addBet}
+            onAddParlayLeg={addParlayLeg}
+            onOpenMatch={openMatch}
+          />
         )}
 
         {tab === 'simulator' && activeMatch && (

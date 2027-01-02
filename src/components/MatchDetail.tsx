@@ -169,13 +169,15 @@ export function MatchDetail({
             </button>
             <select
               className="select mono"
-              style={{ width: 96, padding: '6px 8px', fontSize: 12 }}
+              style={{ width: 108, padding: '6px 8px', fontSize: 12 }}
               value={runs}
               onChange={(e) => setRuns(Number(e.target.value))}
             >
               <option value={5000}>5k sim.</option>
               <option value={10000}>10k sim.</option>
               <option value={25000}>25k sim.</option>
+              <option value={50000}>50k sim.</option>
+              <option value={100000}>100k sim.</option>
             </select>
             <button
               className="btn-ghost"
@@ -307,10 +309,10 @@ export function MatchDetail({
             <div className="kpi-sub mono">xG sim: {sim.avgAwayGoals.toFixed(2)}</div>
           </div>
           <div className="kpi-card">
-            <div className="kpi-label">Córners proyectados</div>
+            <div className="kpi-label">Córners / Tarj. / Faltas</div>
             <div className="kpi-value">{sim.avgTotalCorners.toFixed(1)}</div>
             <div className="kpi-sub mono">
-              +8.5: {formatPct(sim.over85Corners)} · +9.5: {formatPct(sim.over95Corners)}
+              Amar.: {sim.avgTotalCards.toFixed(1)} · Faltas: {sim.avgTotalFouls.toFixed(1)}
             </div>
           </div>
         </div>
